@@ -16,5 +16,14 @@
     }
   ],
   "criado_em": "18/11/2026 14:52",
-  "pasta": "relatrio-personalizado-preos-alvino"
+  "pasta": "relatrio-personalizado-preos-alvino",
+  "data_prevista": "2026-12-23",
+  "historico": [
+    {
+      "data": "02/12/2026 17:03:05",
+      "usuario": "dry",
+      "acao": "Card atualizado",
+      "detalhe": "Data prevista: — → 23/12/2026"
+    }
+  ]
 }
