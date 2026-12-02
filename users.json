@@ -5,7 +5,10 @@
     "cadastrar_usuario": "sim",
     "master": "sim",
     "mfa_secret": "T6GKJT6P7N74DU7AM4YEIDLRCJG2WGQ2",
-    "mfa_enabled": false
+    "mfa_enabled": false,
+    "ver_cards": "sim",
+    "editar_cards": "sim",
+    "ver_historico": "sim"
   },
   "andre": {
     "salt": "a775623547b49b815f39c3e1f096391f",
@@ -13,6 +16,9 @@
     "cadastrar_usuario": "não",
     "master": "não",
     "mfa_secret": "VV5EDSPTTEDXWZ5IJZ7YGII5NV77CODJ",
-    "mfa_enabled": false
+    "mfa_enabled": false,
+    "ver_cards": "sim",
+    "editar_cards": "sim",
+    "ver_historico": "sim"
   }
 }
