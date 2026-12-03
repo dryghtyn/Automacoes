@@ -1,0 +1,21 @@
+{
+  "id": 891,
+  "titulo": "Rede Gulde - Configurar transação de cartão Posto Arruda para Posto CDU",
+  "descricao": "Configurar a transação de cartão do Posto Arruda para o Posto CDU (solicitado por Antonio Carlos da Rede Gulde).",
+  "status": "Pendente",
+  "data_prevista": "2026-12-08",
+  "qp_link": "",
+  "qp_status": "",
+  "anotacoes": [],
+  "criado_em": "03/12/2026 17:15",
+  "criado_por": "KESLLEY",
+  "historico": [
+    {
+      "data": "03/12/2026 17:15:00",
+      "usuario": "KESLLEY",
+      "acao": "Card criado pela IA",
+      "detalhe": "Prazo previsto: 08/12/2026"
+    }
+  ],
+  "pasta": "rede-gulde-configurar-transao-de-carto-posto-arruda-para-posto-cdu"
+}
