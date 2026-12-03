@@ -22,5 +22,17 @@
     "usar_ia": "sim",
     "mfa_secret": "JBSWY3DPEHPK3PXP",
     "mfa_enabled": false
+  },
+  "ana": {
+    "salt": "d863d0a3be97f9340d7101cf3d202e98",
+    "hash": "ac7693b0ced4d5656158b274a6ded0608bc2386201fc2469b32f5d7f6ee528fd",
+    "cadastrar_usuario": "não",
+    "master": "não",
+    "ver_cards": "sim",
+    "editar_cards": "sim",
+    "ver_historico": "sim",
+    "usar_ia": "sim",
+    "mfa_secret": "2MC6D2JDETOSX3XZQ422ODBC3QG5F7QP",
+    "mfa_enabled": false
   }
 }
