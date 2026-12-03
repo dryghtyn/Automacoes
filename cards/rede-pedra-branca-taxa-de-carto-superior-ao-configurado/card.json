@@ -1,7 +1,7 @@
 {
   "id": 890,
   "titulo": "Rede Pedra Branca - Taxa de cartão superior ao configurado",
-  "descricao": "Cliente pediu para verificar o motivo que os cartões no posto pedra branca 1 estão com a taxa do cartão superior ao que esta configurado no cadastro de administradora que seria 1,39% na administradora ref. 017 MASTERCARD CREDITO. Exemplos de remessa de cartão passados: Remessa 009806 e 009839.",
+  "descricao": "Cliente pediu para verificar o motivo que os cartões no posto pedra branca 1 estão com a taxa do cartão superior ao que esta configurado no cadastro de administradora que seria 1,39% na administradora ref. 017 MASTERCARD CREDITO. Exemplos de remessa de cartão passados: Remessa 009806 e 009839.\n<img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/e3c34d35283b473294e2a7b81006014d.png\"><br><div><img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/f1660e0f9bcf40959152c306ea8e98d0.png\"><br></div><div><img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/5ebca25d78264cb99f55283c2df39b81.png\"><br></div>",
   "status": "Pendente",
   "data_prevista": "2026-12-08",
   "qp_link": "",
@@ -15,6 +15,12 @@
       "usuario": "KESLLEY",
       "acao": "Card criado pela IA",
       "detalhe": "Prazo previsto: 08/12/2026"
+    },
+    {
+      "data": "03/12/2026 17:03:48",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Descrição alterada"
     }
   ],
   "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado"
