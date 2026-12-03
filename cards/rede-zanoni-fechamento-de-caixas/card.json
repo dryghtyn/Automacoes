@@ -16,6 +16,11 @@
       "data": "03/12/2026 15:24:22",
       "usuario": "KESLLEY",
       "texto": "O problema do encerrante no caixa do dia 25/11/2026 foi causado por uma NFe feita no dia 24/11/2026 número: 19264, essa nota foi autorizada dia 24 às 20:43 e com isso foi feito o fechamento do turno no PDV, com isso subiu os encerrantes corretos para o fechamento de caixa no retaguarda, no dia 25/11/2026 as 10:43 foi feito o cancelamento da NFe, como NFe o prazo de cancelamento é de 24h o sistema permite e volta o abastecimento para a tela, com isso foi dado baixa no dia 25/11/2026 na NFCe número: 135189, com isso o sistema por já ter o caixa do dia 24/11 fechado não sofre alteração no dia, apenas o dia 25/11 teve a influência de gerar mais litragem de vendas do que de encerrante."
+    },
+    {
+      "data": "03/12/2026 15:43:55",
+      "usuario": "KESLLEY",
+      "texto": "Cliente passou outro exemplo, nesse outro exemplo ela fala sobre o caixa do dia 29/10/2026 que no bico 11 gerou diferença de encerrante de 22,594 litros, nisso foi visto que é o mesmo problema, a NFe que gerou a diferença de encerrante é a NFe número: 23642 feita e autorizada no dia 28/10/2026 às 16:38 e cancelada dia dia 29/10/2026 às 11:37."
     }
   ],
   "criado_em": "03/12/2026 10:24",
@@ -56,6 +61,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "O problema do encerrante no caixa do dia 25/11/2026 foi causado por uma NFe feita no dia 24/11/2026 número: 19264, essa…"
+    },
+    {
+      "data": "03/12/2026 15:43:55",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Cliente passou outro exemplo, nesse outro exemplo ela fala sobre o caixa do dia 29/10/2026 que no bico 11 gerou diferenç…"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas"
