@@ -11,6 +11,11 @@
       "data": "03/12/2026 11:13:46",
       "usuario": "dry",
       "texto": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados no dia 25/11/2026 na mesma NFCe de número: 135189"
+    },
+    {
+      "data": "03/12/2026 11:25:33",
+      "usuario": "ricardo",
+      "texto": "Deadline amanhã, correto?<div><br></div>"
     }
   ],
   "criado_em": "03/12/2026 10:24",
@@ -33,6 +38,12 @@
       "usuario": "dry",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados…"
+    },
+    {
+      "data": "03/12/2026 11:25:33",
+      "usuario": "ricardo",
+      "acao": "Nota adicionada",
+      "detalhe": "Deadline amanhã, correto?"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas"
