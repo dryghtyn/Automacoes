@@ -11,6 +11,11 @@
       "data": "03/12/2026 11:13:46",
       "usuario": "dry",
       "texto": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados no dia 25/11/2026 na mesma NFCe de número: 135189"
+    },
+    {
+      "data": "03/12/2026 15:24:22",
+      "usuario": "KESLLEY",
+      "texto": "O problema do encerrante no caixa do dia 25/11/2026 foi causado por uma NFe feita no dia 24/11/2026 número: 19264, essa nota foi autorizada dia 24 às 20:43 e com isso foi feito o fechamento do turno no PDV, com isso subiu os encerrantes corretos para o fechamento de caixa no retaguarda, no dia 25/11/2026 as 10:43 foi feito o cancelamento da NFe, como NFe o prazo de cancelamento é de 24h o sistema permite e volta o abastecimento para a tela, com isso foi dado baixa no dia 25/11/2026 na NFCe número: 135189, com isso o sistema por já ter o caixa do dia 24/11 fechado não sofre alteração no dia, apenas o dia 25/11 teve a influência de gerar mais litragem de vendas do que de encerrante."
     }
   ],
   "criado_em": "03/12/2026 10:24",
@@ -45,6 +50,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota excluída",
       "detalhe": "Deadline amanhã, correto?"
+    },
+    {
+      "data": "03/12/2026 15:24:22",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "O problema do encerrante no caixa do dia 25/11/2026 foi causado por uma NFe feita no dia 24/11/2026 número: 19264, essa…"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas"
