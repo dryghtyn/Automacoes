@@ -6,7 +6,13 @@
   "data_prevista": "2026-12-04",
   "qp_link": "",
   "qp_status": "",
-  "anotacoes": [],
+  "anotacoes": [
+    {
+      "data": "03/12/2026 11:13:46",
+      "usuario": "dry",
+      "texto": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados no dia 25/11/2026 na mesma NFCe de número: 135189"
+    }
+  ],
   "criado_em": "03/12/2026 10:24",
   "criado_por": "dry",
   "historico": [
@@ -21,6 +27,12 @@
       "usuario": "dry",
       "acao": "Card atualizado pela IA",
       "detalhe": "Status: Pendente → Em andamento"
+    },
+    {
+      "data": "03/12/2026 11:13:46",
+      "usuario": "dry",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados…"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas"
