@@ -10,17 +10,5 @@
     "usar_ia": "sim",
     "mfa_secret": "JBSWY3DPEHPK3PXP",
     "mfa_enabled": false
-  },
-  "user": {
-    "salt": "x",
-    "hash": "y",
-    "cadastrar_usuario": "não",
-    "master": "não",
-    "ver_cards": "sim",
-    "editar_cards": "não",
-    "ver_historico": "não",
-    "usar_ia": "não",
-    "mfa_secret": "JBSWY3DPEHPK3PXP",
-    "mfa_enabled": false
   }
 }
