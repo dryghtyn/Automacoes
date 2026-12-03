@@ -10,5 +10,17 @@
     "usar_ia": "sim",
     "mfa_secret": "JBSWY3DPEHPK3PXP",
     "mfa_enabled": false
+  },
+  "ricardo": {
+    "salt": "3226b1e2bc4fb23bd75a059c71f348df",
+    "hash": "2451c0bffc30562178d631cb3cd335b084afeae672b099a61802ccbde57f09a1",
+    "cadastrar_usuario": "não",
+    "master": "não",
+    "ver_cards": "sim",
+    "editar_cards": "sim",
+    "ver_historico": "sim",
+    "usar_ia": "sim",
+    "mfa_secret": "YJQWUYW3F6UT4TJLUG6H24WPENTL4BKE",
+    "mfa_enabled": false
   }
 }
