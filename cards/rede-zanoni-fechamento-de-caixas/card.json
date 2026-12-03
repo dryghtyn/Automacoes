@@ -2,7 +2,7 @@
   "id": 889,
   "titulo": "Rede Zanoni - Fechamento de Caixas",
   "descricao": "Varios dias está havendo diferença de encerrantes no fechamento de caixa, anteriormente tinha sido analisado e visto que o problema era na hora de cancelar a NFCe.",
-  "status": "Pendente",
+  "status": "Em andamento",
   "data_prevista": "2026-12-04",
   "qp_link": "",
   "qp_status": "",
@@ -15,6 +15,12 @@
       "usuario": "dry",
       "acao": "Card criado pela IA",
       "detalhe": "Prazo previsto: 04/12/2026"
+    },
+    {
+      "data": "03/12/2026 10:25:23",
+      "usuario": "dry",
+      "acao": "Card atualizado pela IA",
+      "detalhe": "Status: Pendente → Em andamento"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas"
