@@ -2,7 +2,7 @@
   "id": 2,
   "titulo": "Abastecimentos Central JB",
   "descricao": "Analisar os abastecimentos da rede central JB de acordo com o que está na automação",
-  "status": "Em andamento",
+  "status": "Concluída",
   "qp_link": "",
   "qp_status": "",
   "anotacoes": [
@@ -12,5 +12,13 @@
     }
   ],
   "criado_em": "18/11/2026 14:13",
-  "pasta": "abastecimentos-central-jb"
+  "pasta": "abastecimentos-central-jb",
+  "historico": [
+    {
+      "data": "03/12/2026 17:02:55",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Status: Em andamento → Concluída"
+    }
+  ]
 }
