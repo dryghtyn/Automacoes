@@ -1,16 +1,4 @@
 {
-  "dry": {
-    "salt": "73f1e880bf0ea4ae8539b3522371498a",
-    "hash": "f38f6a34662cbb5baba7b2f96bf5d81b9f8d8276e77573edbdf2540a35bd561d",
-    "cadastrar_usuario": "sim",
-    "master": "sim",
-    "ver_cards": "sim",
-    "editar_cards": "sim",
-    "ver_historico": "sim",
-    "usar_ia": "sim",
-    "mfa_secret": "JBSWY3DPEHPK3PXP",
-    "mfa_enabled": false
-  },
   "ricardo": {
     "salt": "3226b1e2bc4fb23bd75a059c71f348df",
     "hash": "2451c0bffc30562178d631cb3cd335b084afeae672b099a61802ccbde57f09a1",
@@ -21,6 +9,18 @@
     "ver_historico": "sim",
     "usar_ia": "sim",
     "mfa_secret": "YJQWUYW3F6UT4TJLUG6H24WPENTL4BKE",
+    "mfa_enabled": false
+  },
+  "KESLLEY": {
+    "salt": "b0ce5fd1471a09789706819b1aa18679",
+    "hash": "eba32d27b3ad04ab987675e33076f960863e2c413e799a1c1fb359fb49b42aea",
+    "cadastrar_usuario": "sim",
+    "master": "sim",
+    "ver_cards": "sim",
+    "editar_cards": "sim",
+    "ver_historico": "sim",
+    "usar_ia": "sim",
+    "mfa_secret": "JBSWY3DPEHPK3PXP",
     "mfa_enabled": false
   }
 }
