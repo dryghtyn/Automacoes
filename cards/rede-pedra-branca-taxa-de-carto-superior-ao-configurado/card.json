@@ -1,0 +1,21 @@
+{
+  "id": 890,
+  "titulo": "Rede Pedra Branca - Taxa de cartão superior ao configurado",
+  "descricao": "Cliente pediu para verificar o motivo que os cartões no posto pedra branca 1 estão com a taxa do cartão superior ao que esta configurado no cadastro de administradora que seria 1,39% na administradora ref. 017 MASTERCARD CREDITO. Exemplos de remessa de cartão passados: Remessa 009806 e 009839.",
+  "status": "Pendente",
+  "data_prevista": "2026-12-08",
+  "qp_link": "",
+  "qp_status": "",
+  "anotacoes": [],
+  "criado_em": "03/12/2026 16:59",
+  "criado_por": "KESLLEY",
+  "historico": [
+    {
+      "data": "03/12/2026 16:59:11",
+      "usuario": "KESLLEY",
+      "acao": "Card criado pela IA",
+      "detalhe": "Prazo previsto: 08/12/2026"
+    }
+  ],
+  "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado"
+}
