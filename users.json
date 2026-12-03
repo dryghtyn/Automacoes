@@ -1,7 +1,7 @@
 {
   "master": {
-    "salt": "x",
-    "hash": "y",
+    "salt": "4f8a01f21809c6b8a49ed99e8b47a68b",
+    "hash": "b0c5830b6eb234d9aeea89eaf375aaaa4d3d7bad2d0b45917ff59b13745c210e",
     "cadastrar_usuario": "sim",
     "master": "sim",
     "ver_cards": "sim",
