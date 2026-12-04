@@ -19,6 +19,13 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Status: Em andamento → Concluída"
+    },
+    {
+      "data": "04/12/2026 09:18:43",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: — → KESLLEY"
     }
-  ]
+  ],
+  "responsavel": "KESLLEY"
 }
