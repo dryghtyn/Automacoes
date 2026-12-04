@@ -21,7 +21,14 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Descrição alterada"
+    },
+    {
+      "data": "04/12/2026 09:18:35",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: — → KESLLEY"
     }
   ],
-  "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado"
+  "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado",
+  "responsavel": "KESLLEY"
 }
