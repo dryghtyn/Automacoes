@@ -1,5 +1,5 @@
 {
-  "ricardo": {
+  "RICARDO": {
     "salt": "3226b1e2bc4fb23bd75a059c71f348df",
     "hash": "2451c0bffc30562178d631cb3cd335b084afeae672b099a61802ccbde57f09a1",
     "cadastrar_usuario": "não",
@@ -9,7 +9,9 @@
     "ver_historico": "sim",
     "usar_ia": "sim",
     "mfa_secret": "YJQWUYW3F6UT4TJLUG6H24WPENTL4BKE",
-    "mfa_enabled": false
+    "mfa_enabled": false,
+    "ver_automacoes": "sim",
+    "ver_relatorio": "não"
   },
   "KESLLEY": {
     "salt": "b0ce5fd1471a09789706819b1aa18679",
@@ -21,9 +23,11 @@
     "ver_historico": "sim",
     "usar_ia": "sim",
     "mfa_secret": "JBSWY3DPEHPK3PXP",
-    "mfa_enabled": false
+    "mfa_enabled": false,
+    "ver_automacoes": "sim",
+    "ver_relatorio": "sim"
   },
-  "ana": {
+  "ANA": {
     "salt": "d863d0a3be97f9340d7101cf3d202e98",
     "hash": "ac7693b0ced4d5656158b274a6ded0608bc2386201fc2469b32f5d7f6ee528fd",
     "cadastrar_usuario": "não",
@@ -33,6 +37,8 @@
     "ver_historico": "sim",
     "usar_ia": "sim",
     "mfa_secret": "2MC6D2JDETOSX3XZQ422ODBC3QG5F7QP",
-    "mfa_enabled": false
+    "mfa_enabled": false,
+    "ver_automacoes": "sim",
+    "ver_relatorio": "não"
   }
 }
