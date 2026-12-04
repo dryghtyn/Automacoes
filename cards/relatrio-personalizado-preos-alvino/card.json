@@ -24,6 +24,13 @@
       "usuario": "dry",
       "acao": "Card atualizado",
       "detalhe": "Data prevista: — → 23/12/2026"
+    },
+    {
+      "data": "04/12/2026 09:19:06",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: — → KESLLEY"
     }
-  ]
+  ],
+  "responsavel": "KESLLEY"
 }
