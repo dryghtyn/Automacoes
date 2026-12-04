@@ -9,7 +9,7 @@
   "anotacoes": [
     {
       "data": "03/12/2026 11:13:46",
-      "usuario": "dry",
+      "usuario": "DRY",
       "texto": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados no dia 25/11/2026 na mesma NFCe de número: 135189"
     },
     {
@@ -21,32 +21,37 @@
       "data": "03/12/2026 15:43:55",
       "usuario": "KESLLEY",
       "texto": "Cliente passou outro exemplo, nesse outro exemplo ela fala sobre o caixa do dia 29/10/2026 que no bico 11 gerou diferença de encerrante de 22,594 litros, nisso foi visto que é o mesmo problema, a NFe que gerou a diferença de encerrante é a NFe número: 23642 feita e autorizada no dia 28/10/2026 às 16:38 e cancelada dia dia 29/10/2026 às 11:37."
+    },
+    {
+      "data": "04/12/2026 17:07:45",
+      "usuario": "KESLLEY",
+      "texto": "Cliente passou mais um caixa que seria o 01/12/2026 no posto Beiramar, vai precisar acessar o servidor para verificar o motivo na Segunda-Feira"
     }
   ],
   "criado_em": "03/12/2026 10:24",
-  "criado_por": "dry",
+  "criado_por": "DRY",
   "historico": [
     {
       "data": "03/12/2026 10:24:44",
-      "usuario": "dry",
+      "usuario": "DRY",
       "acao": "Card criado pela IA",
       "detalhe": "Prazo previsto: 04/12/2026"
     },
     {
       "data": "03/12/2026 10:25:23",
-      "usuario": "dry",
+      "usuario": "DRY",
       "acao": "Card atualizado pela IA",
       "detalhe": "Status: Pendente → Em andamento"
     },
     {
       "data": "03/12/2026 11:13:46",
-      "usuario": "dry",
+      "usuario": "DRY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Caixa de exemplo: 25/11/2026 1º Turno, abastecimentos do bico 6, 9 e 15 com data de movimento de 24/11/2026 mas baixados…"
     },
     {
       "data": "03/12/2026 11:25:33",
-      "usuario": "ricardo",
+      "usuario": "RICARDO",
       "acao": "Nota adicionada",
       "detalhe": "Deadline amanhã, correto?"
     },
@@ -73,6 +78,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Responsável: — → KESLLEY"
+    },
+    {
+      "data": "04/12/2026 17:07:45",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Cliente passou mais um caixa que seria o 01/12/2026 no posto Beiramar, vai precisar acessar o servidor para verificar o…"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas",
