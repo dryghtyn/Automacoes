@@ -1,0 +1,22 @@
+{
+  "id": 895,
+  "titulo": "Rede Requinte - Integração Sem Parar Desconfigurada",
+  "descricao": "A integração do Sem Parar não está funcionando e estava desconfigurada. Retomar a verificação e configuração na segunda-feira.",
+  "status": "Pendente",
+  "data_prevista": "2026-12-07",
+  "qp_link": "",
+  "qp_status": "",
+  "anotacoes": [],
+  "criado_em": "04/12/2026 17:33",
+  "criado_por": "KESLLEY",
+  "responsavel": "KESLLEY",
+  "historico": [
+    {
+      "data": "04/12/2026 17:33:21",
+      "usuario": "KESLLEY",
+      "acao": "Card criado pela IA",
+      "detalhe": "Prazo previsto: 07/12/2026"
+    }
+  ],
+  "pasta": "rede-requinte-integrao-sem-parar-desconfigurada"
+}
