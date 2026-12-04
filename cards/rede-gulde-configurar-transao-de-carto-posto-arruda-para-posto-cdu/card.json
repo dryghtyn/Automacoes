@@ -15,7 +15,14 @@
       "usuario": "KESLLEY",
       "acao": "Card criado pela IA",
       "detalhe": "Prazo previsto: 08/12/2026"
+    },
+    {
+      "data": "04/12/2026 09:18:25",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: — → KESLLEY"
     }
   ],
-  "pasta": "rede-gulde-configurar-transao-de-carto-posto-arruda-para-posto-cdu"
+  "pasta": "rede-gulde-configurar-transao-de-carto-posto-arruda-para-posto-cdu",
+  "responsavel": "KESLLEY"
 }
