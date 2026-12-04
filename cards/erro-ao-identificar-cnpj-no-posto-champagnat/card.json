@@ -11,11 +11,6 @@
       "data": "04/12/2026 09:35:22",
       "usuario": "KESLLEY",
       "texto": "Backup banco: https://mega.nz/file/smQxkDqD#MGWAokUpDdXYpIi4DDNhr7t0z-s5bvUyUxngIQEMXGc"
-    },
-    {
-      "data": "04/12/2026 09:35:38",
-      "usuario": "KESLLEY",
-      "texto": "Backup banco: https://mega.nz/file/smQxkDqD#MGWAokUpDdXYpIi4DDNhr7t0z-s5bvUyUxngIQEMXGc"
     }
   ],
   "criado_em": "04/12/2026 09:11",
@@ -44,6 +39,12 @@
       "data": "04/12/2026 09:35:38",
       "usuario": "KESLLEY",
       "acao": "Nota adicionada",
+      "detalhe": "Backup banco: https://mega.nz/file/smQxkDqD#MGWAokUpDdXYpIi4DDNhr7t0z-s5bvUyUxngIQEMXGc"
+    },
+    {
+      "data": "04/12/2026 09:35:49",
+      "usuario": "KESLLEY",
+      "acao": "Nota excluída",
       "detalhe": "Backup banco: https://mega.nz/file/smQxkDqD#MGWAokUpDdXYpIi4DDNhr7t0z-s5bvUyUxngIQEMXGc"
     }
   ],
