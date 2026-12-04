@@ -10,8 +10,8 @@
     "usar_ia": "sim",
     "mfa_secret": "YJQWUYW3F6UT4TJLUG6H24WPENTL4BKE",
     "mfa_enabled": false,
-    "ver_automacoes": "sim",
-    "ver_relatorio": "não"
+    "ver_automacoes": "não",
+    "ver_relatorio": "sim"
   },
   "KESLLEY": {
     "salt": "b0ce5fd1471a09789706819b1aa18679",
