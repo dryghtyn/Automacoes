@@ -67,7 +67,14 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Cliente passou outro exemplo, nesse outro exemplo ela fala sobre o caixa do dia 29/10/2026 que no bico 11 gerou diferenç…"
+    },
+    {
+      "data": "04/12/2026 09:19:24",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: — → KESLLEY"
     }
   ],
-  "pasta": "rede-zanoni-fechamento-de-caixas"
+  "pasta": "rede-zanoni-fechamento-de-caixas",
+  "responsavel": "KESLLEY"
 }
