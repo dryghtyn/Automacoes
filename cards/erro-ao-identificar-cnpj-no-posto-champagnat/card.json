@@ -6,7 +6,13 @@
   "data_prevista": "2026-12-04",
   "qp_link": "",
   "qp_status": "",
-  "anotacoes": [],
+  "anotacoes": [
+    {
+      "data": "04/12/2026 09:35:22",
+      "usuario": "KESLLEY",
+      "texto": "Backup banco: https://mega.nz/file/smQxkDqD#MGWAokUpDdXYpIi4DDNhr7t0z-s5bvUyUxngIQEMXGc"
+    }
+  ],
   "criado_em": "04/12/2026 09:11",
   "criado_por": "KESLLEY",
   "responsavel": "KESLLEY",
@@ -22,6 +28,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Descrição alterada"
+    },
+    {
+      "data": "04/12/2026 09:35:22",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada",
+      "detalhe": "Backup banco: https://mega.nz/file/smQxkDqD#MGWAokUpDdXYpIi4DDNhr7t0z-s5bvUyUxngIQEMXGc"
     }
   ],
   "pasta": "erro-ao-identificar-cnpj-no-posto-champagnat"
