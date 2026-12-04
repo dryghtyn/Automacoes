@@ -1,0 +1,22 @@
+{
+  "id": 894,
+  "titulo": "Rede 2 Irmãos - Posto Irmãos Pianzoli: Verificação de Medição de Tanques",
+  "descricao": "Reginaldo da Rede 2 Irmãos (Posto Irmãos Pianzoli) solicita verificação do serviço de medição de tanques.",
+  "status": "Pendente",
+  "data_prevista": "2026-12-07",
+  "qp_link": "",
+  "qp_status": "",
+  "anotacoes": [],
+  "criado_em": "04/12/2026 17:19",
+  "criado_por": "KESLLEY",
+  "responsavel": "REGINALDO",
+  "historico": [
+    {
+      "data": "04/12/2026 17:19:36",
+      "usuario": "KESLLEY",
+      "acao": "Card criado pela IA",
+      "detalhe": "Prazo previsto: 07/12/2026"
+    }
+  ],
+  "pasta": "rede-2-irmos-posto-irmos-pianzoli-verificao-de-medio-de-tanques"
+}
