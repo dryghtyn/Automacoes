@@ -7,5 +7,14 @@
   "qp_status": "",
   "anotacoes": [],
   "criado_em": "19/11/2026 16:05",
-  "pasta": "receber-os-cartes-helmut"
+  "pasta": "receber-os-cartes-helmut",
+  "responsavel": "KESLLEY",
+  "historico": [
+    {
+      "data": "04/12/2026 09:19:16",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: — → KESLLEY"
+    }
+  ]
 }
