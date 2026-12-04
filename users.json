@@ -38,7 +38,7 @@
     "usar_ia": "sim",
     "mfa_secret": "2MC6D2JDETOSX3XZQ422ODBC3QG5F7QP",
     "mfa_enabled": false,
-    "ver_automacoes": "sim",
-    "ver_relatorio": "não"
+    "ver_automacoes": "não",
+    "ver_relatorio": "sim"
   }
 }
