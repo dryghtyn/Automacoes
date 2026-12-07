@@ -6,7 +6,13 @@
   "data_prevista": "2026-12-07",
   "qp_link": "",
   "qp_status": "",
-  "anotacoes": [],
+  "anotacoes": [
+    {
+      "data": "07/12/2026 10:17:49",
+      "usuario": "KESLLEY",
+      "texto": "Fiz um teste via Hercules e no teste a string já vem errada, com isso no sistema fica errado a medição."
+    }
+  ],
   "criado_em": "04/12/2026 17:19",
   "criado_por": "KESLLEY",
   "responsavel": "REGINALDO",
@@ -22,6 +28,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado pela IA",
       "detalhe": "Status: Pendente → Em andamento"
+    },
+    {
+      "data": "07/12/2026 10:17:49",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Fiz um teste via Hercules e no teste a string já vem errada, com isso no sistema fica errado a medição."
     }
   ],
   "pasta": "rede-2-irmos-posto-irmos-pianzoli-verificao-de-medio-de-tanques"
