@@ -31,6 +31,11 @@
       "data": "07/12/2026 12:39:06",
       "usuario": "KESLLEY",
       "texto": "Fiz 2 abastecimentos de teste, 1 abastecimento de 43,159 litros e um de 61,750 litros todos no turno 8 do dia 07/08/2026, o abastecimento de 61,750 litros baixei na NFe nº 7227 e o abastecimento de 43,159 litros na NFCe nº 6286"
+    },
+    {
+      "data": "07/12/2026 12:43:58",
+      "usuario": "KESLLEY",
+      "texto": "Fechei o turno do 8 e abri o turno 9, no turno 9 vou cancelar a NFe e baixar como NFCe, com isso no turno 9 gerou a NFCe nº 6287"
     }
   ],
   "criado_em": "03/12/2026 10:24",
@@ -95,6 +100,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Fiz 2 abastecimentos de teste, 1 abastecimento de 43,159 litros e um de 61,750 litros todos no turno 8 do dia 07/08/2026…"
+    },
+    {
+      "data": "07/12/2026 12:43:58",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Fechei o turno do 8 e abri o turno 9, no turno 9 vou cancelar a NFe e baixar como NFCe, com isso no turno 9 gerou a NFCe…"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas",
