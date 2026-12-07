@@ -1,0 +1,23 @@
+{
+  "id": 895,
+  "titulo": "Rede zanoni nfce",
+  "descricao": "",
+  "status": "Pendente",
+  "data_prevista": "2026-12-11",
+  "qp_link": "",
+  "qp_status": "",
+  "qps": [],
+  "anotacoes": [],
+  "criado_em": "07/12/2026 16:15",
+  "criado_por": "KESLLEY",
+  "responsavel": "KESLLEY",
+  "historico": [
+    {
+      "data": "07/12/2026 16:15:54",
+      "usuario": "KESLLEY",
+      "acao": "Card criado",
+      "detalhe": "Prazo previsto: 11/12/2026"
+    }
+  ],
+  "pasta": "rede-zanoni-nfce"
+}
