@@ -15,7 +15,7 @@
   ],
   "criado_em": "04/12/2026 17:19",
   "criado_por": "KESLLEY",
-  "responsavel": "REGINALDO",
+  "responsavel": "KESLLEY",
   "historico": [
     {
       "data": "04/12/2026 17:19:36",
@@ -34,6 +34,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Fiz um teste via Hercules e no teste a string já vem errada, com isso no sistema fica errado a medição."
+    },
+    {
+      "data": "07/12/2026 16:11:15",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Responsável: REGINALDO → KESLLEY"
     }
   ],
   "pasta": "rede-2-irmos-posto-irmos-pianzoli-verificao-de-medio-de-tanques"
