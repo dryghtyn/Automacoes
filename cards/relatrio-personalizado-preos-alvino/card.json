@@ -13,6 +13,11 @@
     {
       "data": "19/11/2026 16:11",
       "texto": "Protótipo da tela\n<img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/45ab0024d88140a0aebef99e3474c7d1.png\"><br>"
+    },
+    {
+      "data": "07/12/2026 10:20:41",
+      "usuario": "KESLLEY",
+      "texto": "Testes de leitura de tanques / Pulser realizados (prints do Pulser e do Hercules anexados): a string lida na porta está vindo incorreta (9999FF1B), assim como no teste via Hercules."
     }
   ],
   "criado_em": "18/11/2026 14:52",
@@ -21,7 +26,7 @@
   "historico": [
     {
       "data": "02/12/2026 17:03:05",
-      "usuario": "dry",
+      "usuario": "DRY",
       "acao": "Card atualizado",
       "detalhe": "Data prevista: — → 23/12/2026"
     },
@@ -30,6 +35,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Responsável: — → KESLLEY"
+    },
+    {
+      "data": "07/12/2026 10:20:41",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Testes de leitura de tanques / Pulser realizados (prints do Pulser e do Hercules anexados): a string lida na porta está…"
     }
   ],
   "responsavel": "KESLLEY"
