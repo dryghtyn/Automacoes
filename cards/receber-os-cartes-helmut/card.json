@@ -1,7 +1,7 @@
 {
   "id": 4,
   "titulo": "Receber os cartões Helmut",
-  "descricao": "dois pinheiros\nPeríodo:",
+  "descricao": "dois pinheiros\nPeríodo: 01/09/2024 - 30/11/2025",
   "status": "Pendente",
   "qp_link": "",
   "qp_status": "",
@@ -21,6 +21,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Data prevista: — → 18/12/2026"
+    },
+    {
+      "data": "07/12/2026 10:40:18",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Descrição alterada"
     }
   ],
   "data_prevista": "2026-12-18"
