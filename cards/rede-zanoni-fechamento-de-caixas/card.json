@@ -33,11 +33,6 @@
       "texto": "Sobre o caixa do dia 01/12/2026 foi o mesmo cenario mas com a NFe nº 01474 e 09875."
     },
     {
-      "data": "07/12/2026 15:44:55",
-      "usuario": "KESLLEY",
-      "texto": "Abri o turno 10 e Fiz 2 abastecimentos de teste, 1 abastecimento de 23,659 litros com encerrante inicial 3000203,97 e final 3000227,63 e um de 37,18 litros com encerrante inicial 3000166,79 e final 3000203,97 todos no turno 10 do dia 07/08/2026, o abastecimento de 37,18 litros baixei na NFe nº 7227 e o abastecimento de 23,659 litros na NFCe nº 6286, os encerrantes desse mesmo bico que seria o bico 1 no dia 09/12(turno anterior) seria inicial 3000123,63 final 3000166,79"
-    },
-    {
       "data": "07/12/2026 15:48:04",
       "usuario": "KESLLEY",
       "texto": "Abri o turno 10 e Fiz 2 abastecimentos de teste, 1 abastecimento de 23,659 litros com encerrante inicial 3000203,97 e final 3000227,63 e um de 37,18 litros com encerrante inicial 3000166,79 e final 3000203,97 todos no turno 10 do dia 07/08/2026, o abastecimento de 37,18 litros baixei na NFe nº 7228 e o abastecimento de 23,659 litros na NFCe nº 6288, os encerrantes desse mesmo bico que seria o bico 1 no dia 09/12(turno anterior) seria inicial 3000123,63 final 3000166,79"
@@ -140,6 +135,12 @@
       "data": "07/12/2026 15:48:04",
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
+      "detalhe": "Abri o turno 10 e Fiz 2 abastecimentos de teste, 1 abastecimento de 23,659 litros com encerrante inicial 3000203,97 e fi…"
+    },
+    {
+      "data": "07/12/2026 15:48:29",
+      "usuario": "KESLLEY",
+      "acao": "Nota excluída",
       "detalhe": "Abri o turno 10 e Fiz 2 abastecimentos de teste, 1 abastecimento de 23,659 litros com encerrante inicial 3000203,97 e fi…"
     }
   ],
