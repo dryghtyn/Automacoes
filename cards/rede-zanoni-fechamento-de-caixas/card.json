@@ -3,7 +3,7 @@
   "titulo": "Rede Zanoni - Fechamento de Caixas",
   "descricao": "Varios dias está havendo diferença de encerrantes no fechamento de caixa, anteriormente tinha sido analisado e visto que o problema era na hora de cancelar a NFCe.",
   "status": "Em andamento",
-  "data_prevista": "2026-12-04",
+  "data_prevista": "2026-12-08",
   "qp_link": "",
   "qp_status": "",
   "anotacoes": [
@@ -153,6 +153,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Fechei o turno 10 com os dois abastecimentos baixados, observei que no fechamento de caixa do turno 10 o bico 001 ficou…"
+    },
+    {
+      "data": "07/12/2026 16:35:32",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Data prevista: 04/12/2026 → 08/12/2026"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas",
