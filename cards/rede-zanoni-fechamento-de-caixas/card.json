@@ -28,11 +28,6 @@
       "texto": "Cliente passou mais um caixa que seria o 01/12/2026 no posto Beiramar, vai precisar acessar o servidor para verificar o motivo na Segunda-Feira"
     },
     {
-      "data": "07/12/2026 12:39:06",
-      "usuario": "KESLLEY",
-      "texto": "Fiz 2 abastecimentos de teste, 1 abastecimento de 43,159 litros e um de 61,750 litros todos no turno 8 do dia 07/08/2026, o abastecimento de 61,750 litros baixei na NFe nº 7227 e o abastecimento de 43,159 litros na NFCe nº 6286"
-    },
-    {
       "data": "07/12/2026 15:29:26",
       "usuario": "KESLLEY",
       "texto": "Sobre o caixa do dia 01/12/2026 foi o mesmo cenario mas com a NFe nº 01474 e 09875."
@@ -118,6 +113,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota excluída",
       "detalhe": "Fechei o turno do 8 e abri o turno 9, no turno 9 vou cancelar a NFe e baixar como NFCe, com isso no turno 9 gerou a NFCe…"
+    },
+    {
+      "data": "07/12/2026 15:32:00",
+      "usuario": "KESLLEY",
+      "acao": "Nota excluída",
+      "detalhe": "Fiz 2 abastecimentos de teste, 1 abastecimento de 43,159 litros e um de 61,750 litros todos no turno 8 do dia 07/08/2026…"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas",
