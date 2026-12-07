@@ -36,6 +36,11 @@
       "data": "07/12/2026 12:43:58",
       "usuario": "KESLLEY",
       "texto": "Fechei o turno do 8 e abri o turno 9, no turno 9 vou cancelar a NFe e baixar como NFCe, com isso no turno 9 gerou a NFCe nº 6287"
+    },
+    {
+      "data": "07/12/2026 15:29:26",
+      "usuario": "KESLLEY",
+      "texto": "Sobre o caixa do dia 01/12/2026 foi o mesmo cenario mas com a NFe nº 01474 e 09875."
     }
   ],
   "criado_em": "03/12/2026 10:24",
@@ -106,6 +111,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Fechei o turno do 8 e abri o turno 9, no turno 9 vou cancelar a NFe e baixar como NFCe, com isso no turno 9 gerou a NFCe…"
+    },
+    {
+      "data": "07/12/2026 15:29:26",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Sobre o caixa do dia 01/12/2026 foi o mesmo cenario mas com a NFe nº 01474 e 09875."
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas",
