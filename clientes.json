@@ -10655,10 +10655,10 @@
       "filiais": [
         {
           "id": "34b3ef30",
-          "idq": "88888",
-          "nome": "FILIAL TESTE",
+          "idq": "88887",
+          "nome": "FILIAL TESTE 2",
           "cnpj": "00.000.000/0001-00",
-          "cidade": "TESTE",
+          "cidade": "OUTRA CIDADE",
           "estado": "ES",
           "parceiro": "PARCEIRO QA"
         }
