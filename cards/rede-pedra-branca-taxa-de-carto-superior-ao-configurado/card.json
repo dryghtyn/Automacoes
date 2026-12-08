@@ -11,6 +11,11 @@
       "data": "08/12/2026 12:31:58",
       "usuario": "KESLLEY",
       "texto": "Tem um cartão Autorização 0000056432 valor R$ 330,00 com taxa de 1,39% que está com valor de transação de R$ 330,00 com isso deixou o valor liquido do cartão negativo, por isso nessa remessa a soma dos cartões ficou com taxa errada."
+    },
+    {
+      "data": "08/12/2026 12:33:34",
+      "usuario": "KESLLEY",
+      "texto": "<img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/c5a11036a24046aa82eaeef63511ee27.png\"><br>"
     }
   ],
   "criado_em": "03/12/2026 16:59",
@@ -39,6 +44,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Tem um cartão Autorização 0000056432 valor R$ 330,00 com taxa de 1,39% que está com valor de transação de R$ 330,00 com…"
+    },
+    {
+      "data": "08/12/2026 12:33:34",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada",
+      "detalhe": ""
     }
   ],
   "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado",
