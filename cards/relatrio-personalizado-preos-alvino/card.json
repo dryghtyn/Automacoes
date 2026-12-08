@@ -53,14 +53,22 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Lista de QPs atualizada (1 QP(s))"
+    },
+    {
+      "data": "08/12/2026 16:37:01",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Lista de QPs atualizada (1 QP(s))"
     }
   ],
   "responsavel": "KESLLEY",
   "qps": [
     {
       "titulo": "QP-39751",
-      "status": "Teste",
+      "status": "Teste - Parado",
       "previsao": "2027-02-15"
     }
-  ]
+  ],
+  "cliente": "",
+  "cliente_id": ""
 }
