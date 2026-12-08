@@ -16,6 +16,11 @@
       "data": "08/12/2026 12:33:34",
       "usuario": "KESLLEY",
       "texto": "<img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/c5a11036a24046aa82eaeef63511ee27.png\"><br>"
+    },
+    {
+      "data": "08/12/2026 16:39:31",
+      "usuario": "KESLLEY",
+      "texto": "Demanda parada devido ao aguardo da confirmação do Fernando sobre restaurar as remessas de cartão para acerto dos cartões que estão com vlaor errado."
     }
   ],
   "criado_em": "03/12/2026 16:59",
@@ -56,6 +61,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Status: Pendente → Parado; Data prevista: 08/12/2026 → 09/12/2026"
+    },
+    {
+      "data": "08/12/2026 16:39:31",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada",
+      "detalhe": "Demanda parada devido ao aguardo da confirmação do Fernando sobre restaurar as remessas de cartão para acerto dos cartõe…"
     }
   ],
   "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado",
