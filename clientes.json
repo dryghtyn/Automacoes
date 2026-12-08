@@ -10668,9 +10668,9 @@
   "clientes": [
     {
       "id": "74fda22a",
-      "nome": "CLIENTE TESTE QA",
-      "telefone": "11 99999-0000",
-      "cargo": "Gerente",
+      "nome": "CLIENTE TESTE QA EDITADO",
+      "telefone": "11 98888-0000",
+      "cargo": "Diretor",
       "rede_id": "dea484c1",
       "filiais": [
         "e9ceaf98"
