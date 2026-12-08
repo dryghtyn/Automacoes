@@ -10647,6 +10647,12 @@
           "parceiro": "QUALITY - IMPLANTACAO"
         }
       ]
+    },
+    {
+      "id": "dea484c1",
+      "idq": "99999",
+      "nome": "REDE TESTE QA",
+      "filiais": []
     }
   ],
   "clientes": []
