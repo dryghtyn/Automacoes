@@ -10647,22 +10647,6 @@
           "parceiro": "QUALITY - IMPLANTACAO"
         }
       ]
-    },
-    {
-      "id": "3c2513b2",
-      "idq": "99998",
-      "nome": "REDE TESTE QA 2",
-      "filiais": [
-        {
-          "id": "d92f48b5",
-          "idq": "88887",
-          "nome": "FILIAL TESTE 2",
-          "cnpj": "00.000.000/0001-00",
-          "cidade": "OUTRA CIDADE",
-          "estado": "ES",
-          "parceiro": "PARCEIRO QA"
-        }
-      ]
     }
   ],
   "clientes": []
