@@ -10647,6 +10647,12 @@
           "parceiro": "QUALITY - IMPLANTACAO"
         }
       ]
+    },
+    {
+      "id": "021c871e",
+      "idq": "99999",
+      "nome": "REDE TESTE QA",
+      "filiais": []
     }
   ],
   "clientes": []
