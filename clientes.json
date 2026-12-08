@@ -10656,7 +10656,14 @@
       "telefone": "14 99683-0730",
       "cargo": "Proprietário",
       "rede_id": "4df03306",
-      "filiais": []
+      "filiais": [
+        "6e3154a8",
+        "f91b7600",
+        "a1e3a2b5",
+        "8227eab5",
+        "b7b5b56b",
+        "e55d9d80"
+      ]
     }
   ]
 }
