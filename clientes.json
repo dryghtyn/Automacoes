@@ -10665,5 +10665,16 @@
       ]
     }
   ],
-  "clientes": []
+  "clientes": [
+    {
+      "id": "4b0d2254",
+      "nome": "CLIENTE TESTE QA",
+      "telefone": "11 99999-0000",
+      "cargo": "Gerente",
+      "rede_id": "f06d0d43",
+      "filiais": [
+        "376e7e2c"
+      ]
+    }
+  ]
 }
