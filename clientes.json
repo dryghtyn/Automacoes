@@ -10652,7 +10652,17 @@
       "id": "021c871e",
       "idq": "99998",
       "nome": "REDE TESTE QA 2",
-      "filiais": []
+      "filiais": [
+        {
+          "id": "34b3ef30",
+          "idq": "88888",
+          "nome": "FILIAL TESTE",
+          "cnpj": "00.000.000/0001-00",
+          "cidade": "TESTE",
+          "estado": "ES",
+          "parceiro": "PARCEIRO QA"
+        }
+      ]
     }
   ],
   "clientes": []
