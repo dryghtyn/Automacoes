@@ -10649,5 +10649,14 @@
       ]
     }
   ],
-  "clientes": []
+  "clientes": [
+    {
+      "id": "3c5e79a3",
+      "nome": "Guilherme Moreira",
+      "telefone": "14 99683-0730",
+      "cargo": "Proprietário",
+      "rede_id": "",
+      "filiais": []
+    }
+  ]
 }
