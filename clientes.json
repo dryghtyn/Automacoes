@@ -10665,16 +10665,5 @@
       ]
     }
   ],
-  "clientes": [
-    {
-      "id": "4b0d2254",
-      "nome": "CLIENTE TESTE QA EDITADO",
-      "telefone": "11 98888-0000",
-      "cargo": "Diretor",
-      "rede_id": "f06d0d43",
-      "filiais": [
-        "376e7e2c"
-      ]
-    }
-  ]
+  "clientes": []
 }
