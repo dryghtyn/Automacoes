@@ -6,7 +6,13 @@
   "data_prevista": "2026-12-08",
   "qp_link": "",
   "qp_status": "",
-  "anotacoes": [],
+  "anotacoes": [
+    {
+      "data": "08/12/2026 12:31:58",
+      "usuario": "KESLLEY",
+      "texto": "Tem um cartão Autorização 0000056432 valor R$ 330,00 com taxa de 1,39% que está com valor de transação de R$ 330,00 com isso deixou o valor liquido do cartão negativo, por isso nessa remessa a soma dos cartões ficou com taxa errada."
+    }
+  ],
   "criado_em": "03/12/2026 16:59",
   "criado_por": "KESLLEY",
   "historico": [
@@ -27,6 +33,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Responsável: — → KESLLEY"
+    },
+    {
+      "data": "08/12/2026 12:31:58",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada pela IA",
+      "detalhe": "Tem um cartão Autorização 0000056432 valor R$ 330,00 com taxa de 1,39% que está com valor de transação de R$ 330,00 com…"
     }
   ],
   "pasta": "rede-pedra-branca-taxa-de-carto-superior-ao-configurado",
