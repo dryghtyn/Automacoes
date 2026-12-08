@@ -1,0 +1,29 @@
+{
+  "id": 895,
+  "titulo": "Rede Esmeralda - Arla computado como combustível e média de KM com Diesel",
+  "descricao": "O Arla está sendo computado como combustível e gerando média de KM junto com o Diesel.",
+  "status": "QP Aberta",
+  "data_prevista": "2027-02-15",
+  "qp_link": "",
+  "qp_status": "",
+  "qps": [
+    {
+      "titulo": "QP-41695",
+      "status": "Teste",
+      "previsao": "2027-02-15"
+    }
+  ],
+  "anotacoes": [],
+  "criado_em": "08/12/2026 09:38",
+  "criado_por": "KESLLEY",
+  "responsavel": "KESLLEY",
+  "historico": [
+    {
+      "data": "08/12/2026 09:38:00",
+      "usuario": "KESLLEY",
+      "acao": "Card criado pela IA",
+      "detalhe": "Prazo previsto: 15/02/2027"
+    }
+  ],
+  "pasta": "rede-esmeralda-arla-computado-como-combustvel-e-mdia-de-km-com-diesel"
+}
