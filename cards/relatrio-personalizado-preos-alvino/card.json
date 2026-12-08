@@ -2,7 +2,7 @@
   "id": 3,
   "titulo": "Relatório Personalizado Preços Alvino",
   "descricao": "",
-  "status": "Em andamento",
+  "status": "QP Aberta",
   "qp_link": "",
   "qp_status": "",
   "anotacoes": [
@@ -41,7 +41,20 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada pela IA",
       "detalhe": "Testes de leitura de tanques / Pulser realizados (prints do Pulser e do Hercules anexados): a string lida na porta está…"
+    },
+    {
+      "data": "08/12/2026 08:57:13",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Status: Em andamento → QP Aberta; Lista de QPs atualizada (1 QP(s))"
     }
   ],
-  "responsavel": "KESLLEY"
+  "responsavel": "KESLLEY",
+  "qps": [
+    {
+      "titulo": "QP-39751",
+      "status": "Testw",
+      "previsao": "2027-02-15"
+    }
+  ]
 }
