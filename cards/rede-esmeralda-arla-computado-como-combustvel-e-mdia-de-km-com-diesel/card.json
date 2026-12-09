@@ -23,9 +23,15 @@
       "usuario": "KESLLEY",
       "acao": "Card criado pela IA",
       "detalhe": "Prazo previsto: 15/02/2027"
+    },
+    {
+      "data": "09/12/2026 08:57:14",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Cliente: — → Guilherme Moreira"
     }
   ],
   "pasta": "rede-esmeralda-arla-computado-como-combustvel-e-mdia-de-km-com-diesel",
-  "cliente": "",
-  "cliente_id": ""
+  "cliente": "Guilherme Moreira",
+  "cliente_id": "3c5e79a3"
 }
