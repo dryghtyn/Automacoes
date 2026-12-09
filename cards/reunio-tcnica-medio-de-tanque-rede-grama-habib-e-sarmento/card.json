@@ -2,7 +2,7 @@
   "id": 893,
   "titulo": "Reunião Técnica Medição de Tanque - Rede Grama (Habib e Sarmento)",
   "descricao": "Marcos da Tecserve (prestador de serviço de automação) solicitou uma reunião técnica com o cliente Habib e Sarmento (Rede Grama) para verificar o motivo pelo qual a medição do tanque está ficando diferente da que consta no sistema. Início previsto: 09/12/2026 às 09:00.",
-  "status": "Pendente",
+  "status": "Parado",
   "data_prevista": "2026-12-09",
   "qp_link": "",
   "qp_status": "",
@@ -16,7 +16,15 @@
       "usuario": "KESLLEY",
       "acao": "Card criado pela IA",
       "detalhe": "Prazo previsto: 09/12/2026"
+    },
+    {
+      "data": "09/12/2026 11:49:08",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Status: Pendente → Parado"
     }
   ],
-  "pasta": "reunio-tcnica-medio-de-tanque-rede-grama-habib-e-sarmento"
+  "pasta": "reunio-tcnica-medio-de-tanque-rede-grama-habib-e-sarmento",
+  "cliente": "",
+  "cliente_id": ""
 }
