@@ -11,6 +11,11 @@
       "data": "09/12/2026 11:49:27",
       "usuario": "KESLLEY",
       "texto": "No aguardo do cliente até o momento."
+    },
+    {
+      "data": "09/12/2026 14:31:48",
+      "usuario": "KESLLEY",
+      "texto": "reagendado para dia 10/12/2026 as 09:30"
     }
   ],
   "criado_em": "04/12/2026 12:16",
@@ -34,6 +39,12 @@
       "usuario": "KESLLEY",
       "acao": "Nota adicionada",
       "detalhe": "No aguardo do cliente até o momento."
+    },
+    {
+      "data": "09/12/2026 14:31:48",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada",
+      "detalhe": "reagendado para dia 10/12/2026 as 09:30"
     }
   ],
   "pasta": "reunio-tcnica-medio-de-tanque-rede-grama-habib-e-sarmento",
