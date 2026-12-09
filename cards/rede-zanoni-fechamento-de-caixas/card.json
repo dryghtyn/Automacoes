@@ -3,7 +3,7 @@
   "titulo": "Rede Zanoni - Fechamento de Caixas",
   "descricao": "Varios dias está havendo diferença de encerrantes no fechamento de caixa, anteriormente tinha sido analisado e visto que o problema era na hora de cancelar a NFCe.",
   "status": "Parado",
-  "data_prevista": "2026-12-08",
+  "data_prevista": "2026-12-11",
   "qp_link": "",
   "qp_status": "",
   "anotacoes": [
@@ -165,8 +165,16 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Status: Em andamento → Parado"
+    },
+    {
+      "data": "09/12/2026 08:56:56",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Data prevista: 08/12/2026 → 11/12/2026"
     }
   ],
   "pasta": "rede-zanoni-fechamento-de-caixas",
-  "responsavel": "KESLLEY"
+  "responsavel": "KESLLEY",
+  "cliente": "",
+  "cliente_id": ""
 }
