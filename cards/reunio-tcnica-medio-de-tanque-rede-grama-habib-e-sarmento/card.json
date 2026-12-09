@@ -6,7 +6,13 @@
   "data_prevista": "2026-12-09",
   "qp_link": "",
   "qp_status": "",
-  "anotacoes": [],
+  "anotacoes": [
+    {
+      "data": "09/12/2026 11:49:27",
+      "usuario": "KESLLEY",
+      "texto": "No aguardo do cliente até o momento."
+    }
+  ],
   "criado_em": "04/12/2026 12:16",
   "criado_por": "KESLLEY",
   "responsavel": "KESLLEY",
@@ -22,6 +28,12 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Status: Pendente → Parado"
+    },
+    {
+      "data": "09/12/2026 11:49:27",
+      "usuario": "KESLLEY",
+      "acao": "Nota adicionada",
+      "detalhe": "No aguardo do cliente até o momento."
     }
   ],
   "pasta": "reunio-tcnica-medio-de-tanque-rede-grama-habib-e-sarmento",
