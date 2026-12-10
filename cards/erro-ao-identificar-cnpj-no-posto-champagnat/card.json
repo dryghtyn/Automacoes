@@ -64,13 +64,19 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Status: Parado → QP Aberta; Lista de QPs atualizada (1 QP(s))"
+    },
+    {
+      "data": "10/12/2026 10:00:45",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Lista de QPs atualizada (1 QP(s))"
     }
   ],
   "pasta": "erro-ao-identificar-cnpj-no-posto-champagnat",
   "qps": [
     {
-      "titulo": "QP-42041",
-      "status": "Estimar",
+      "titulo": "QP-39528",
+      "status": "Homologação",
       "previsao": ""
     }
   ],
