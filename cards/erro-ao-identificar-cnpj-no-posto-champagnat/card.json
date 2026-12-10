@@ -2,7 +2,7 @@
   "id": 892,
   "titulo": "Erro ao identificar CNPJ no Posto Champagnat",
   "descricao": "O problema ocorre ao identificar um CNPJ na venda e ao final da venda gera um erro dizendo que já tem cliente identificado e altera o documento de NFe para NFCe.<div><br></div><div><img src=\"https://raw.githubusercontent.com/dryghtyn/Automacoes/main/uploads/0a62d3350e794ca8b60fa266804a3730.png\"><br></div>",
-  "status": "Parado",
+  "status": "QP Aberta",
   "data_prevista": "2026-12-04",
   "qp_link": "",
   "qp_status": "",
@@ -58,7 +58,22 @@
       "usuario": "KESLLEY",
       "acao": "Card atualizado",
       "detalhe": "Status: Em andamento → Parado"
+    },
+    {
+      "data": "10/12/2026 08:08:48",
+      "usuario": "KESLLEY",
+      "acao": "Card atualizado",
+      "detalhe": "Status: Parado → QP Aberta; Lista de QPs atualizada (1 QP(s))"
     }
   ],
-  "pasta": "erro-ao-identificar-cnpj-no-posto-champagnat"
+  "pasta": "erro-ao-identificar-cnpj-no-posto-champagnat",
+  "qps": [
+    {
+      "titulo": "QP-42041",
+      "status": "Estimar",
+      "previsao": ""
+    }
+  ],
+  "cliente": "",
+  "cliente_id": ""
 }
