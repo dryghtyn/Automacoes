@@ -6,6 +6,7 @@ import threading
 import os
 import re
 import shutil
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -166,6 +167,7 @@ class GerarCertificado:
 
         self._construir_ui()
         tema.aplicar_tema(self.root, TEMA)
+        self.root.after(300, self._verificar_git_bash)
 
     def _construir_ui(self):
         self.notebook = ttk.Notebook(self.root)
@@ -601,6 +603,42 @@ class GerarCertificado:
         except Exception as e:
             messagebox.showerror("Erro", f"Nao foi possivel abrir a pasta.\n{e}")
 
+
+    def _verificar_git_bash(self):
+        if _git_bash_exe() is not None:
+            return
+        resposta = messagebox.askyesno(
+            "Git Bash nao encontrado",
+            "O Git Bash nao foi encontrado. Deseja baixar e instalar o Git agora?")
+        if resposta:
+            threading.Thread(target=self._baixar_instalar_git, daemon=True).start()
+
+    def _baixar_instalar_git(self):
+        url = "https://raw.githubusercontent.com/dryghtyn/Automacoes/main/Git-2.53.0.3-64-bit.exe"
+        destino = Path(tempfile.gettempdir()) / "Git-2.53.0.3-64-bit.exe"
+        try:
+            self.root.after(0, lambda: self._set_status("Baixando Git...", "rodando"))
+            self.root.after(0, lambda: self._log(f"Baixando Git de {url}..."))
+            urllib.request.urlretrieve(url, destino)
+            self.root.after(0, lambda: self._log(f"Download concluido: {destino}"))
+            self.root.after(0, lambda: self._set_status("Instalando Git...", "rodando"))
+            ctypes.windll.shell32.ShellExecuteW(
+                None, "runas", str(destino), "/VERYSILENT /NORESTART /CLOSEAPPLICATIONS",
+                None, 1)
+            for _ in range(120):
+                time.sleep(2)
+                if _git_bash_exe() is not None:
+                    self.root.after(0, lambda: self._log("Git instalado com sucesso."))
+                    self.root.after(0, lambda: self._set_status("Git instalado.", "ok"))
+                    self.root.after(0, lambda: messagebox.showinfo("Git", "Git instalado com sucesso."))
+                    return
+            self.root.after(0, lambda: messagebox.showwarning(
+                "Git", "Instalacao nao concluida ou Git nao encontrado."))
+        except Exception as e:
+            self.root.after(0, lambda: self._log(f"ERRO: {e}"))
+            self.root.after(0, lambda: messagebox.showerror("Erro", str(e)))
+        finally:
+            self.root.after(0, lambda: self._set_status("Aguardando...", "ok"))
 
 if __name__ == "__main__":
     root = tk.Tk()

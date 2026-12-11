@@ -8,15 +8,33 @@ DEPENDENCIAS = [
     ("openpyxl", "openpyxl"),
     ("pynput", "pynput"),
     ("mss", "mss"),
+    ("PIL", "Pillow"),
+    # passo "Data Útil": OCR nativo do Windows + feriados offline
+    ("winrt.windows.media.ocr", "winrt-Windows.Media.Ocr"),
+    ("winrt.windows.globalization", "winrt-Windows.Globalization"),
+    ("winrt.windows.graphics.imaging", "winrt-Windows.Graphics.Imaging"),
+    ("winrt.windows.storage", "winrt-Windows.Storage"),
+    ("winrt.windows.storage.streams", "winrt-Windows.Storage.Streams"),
+    ("winrt.windows.foundation", "winrt-Windows.Foundation"),
+    ("holidays", "holidays"),
+    ("feriados_municipais_br", "feriados-municipais-brasil"),
 ]
 
-for nome_import, nome_pip in DEPENDENCIAS:
-    if importlib.util.find_spec(nome_import) is None:
-        print(f"Instalando {nome_pip}...")
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", nome_pip, "--quiet"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-        )
+
+def _modulo_faltando(modulo):
+    try:
+        return importlib.util.find_spec(modulo) is None
+    except ImportError:
+        return True
+
+
+_faltantes = [p for m, p in DEPENDENCIAS if _modulo_faltando(m)]
+if _faltantes:
+    print(f"Instalando {', '.join(_faltantes)}...")
+    subprocess.check_call(
+        [sys.executable, "-m", "pip", "install", "--quiet"] + _faltantes,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
 
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, scrolledtext
@@ -93,6 +111,22 @@ try:
     HAVE_MSS = True
 except ImportError:
     HAVE_MSS = False
+
+# Passo "Data Útil": OCR da tela + feriados do Brasil (data_util.py)
+try:
+    from data_util import (UFS_BR, ler_data_na_tela as data_na_tela,
+                           eh_dia_util, proximo_dia_util,
+                           municipios_disponiveis)
+    HAVE_DATA_UTIL = True
+except Exception as _erro_data_util:
+    print(f"AVISO: data_util.py não importado ({_erro_data_util}) — "
+          "o passo 'Data Útil' ficará indisponível.")
+    UFS_BR = []
+    data_na_tela = None
+    eh_dia_util = None
+    proximo_dia_util = None
+    municipios_disponiveis = lambda: []
+    HAVE_DATA_UTIL = False
 
 # Mapeia cada caractere especial ASCII para (código VK, precisa_shift)
 _CARACTERES_ESPECIAIS = {
@@ -890,6 +924,14 @@ class AppAutomacao:
                 pos_str = "—"
                 col_str = os.path.basename(arq) if arq else "(sem arquivo)"
                 tam_str = ""
+            elif p["tipo"] == "Data Útil":
+                r = p.get("regiao") or {}
+                pos_str = f"({p.get('x', 0)}, {p.get('y', 0)})"
+                uf = (p.get("uf") or "BR").upper()
+                mun = p.get("municipio") or ""
+                col_str = (f"OCR {r.get('largura', 0)}x{r.get('altura', 0)} · {uf}"
+                           + (f"/{mun}" if mun else ""))
+                tam_str = ""
             elif p["tipo"] == "Validar Tela":
                 r = p.get("regiao") or {}
                 pos_str = f"({r.get('x', 0)},{r.get('y', 0)}) {r.get('largura', 0)}x{r.get('altura', 0)}"
@@ -937,6 +979,11 @@ class AppAutomacao:
             "acoes": [],
             "acoes_nao_encontrado": [],
             "arquivo_ignorados": "",
+            "uf": "",
+            "municipio": "",
+            "ibge": "",
+            "botao_x": 0,
+            "botao_y": 0,
         }
         dialogo = JanelaEditarPasso(self.root, novo, self.colunas)
         self.root.wait_window(dialogo.janela)
@@ -1094,8 +1141,13 @@ class AppAutomacao:
             return
 
         modo = self.var_modo.get()
-        if not HAVE_MSS and any(p.get("tipo") == "Validar Tela" for p in self.passos):
-            messagebox.showerror("Erro", "Existe passo 'Validar Tela', mas a biblioteca mss não está instalada.\nExecute: pip install mss")
+        if not HAVE_MSS and any(p.get("tipo") in ("Validar Tela", "Data Útil")
+                                for p in self.passos):
+            messagebox.showerror("Erro", "Existe passo 'Validar Tela' ou 'Data Útil', mas a biblioteca mss não está instalada.\nExecute: pip install mss")
+            return
+        if not HAVE_DATA_UTIL and any(p.get("tipo") == "Data Útil"
+                                      for p in self.passos):
+            messagebox.showerror("Erro", "Existe passo 'Data Útil', mas o arquivo data_util.py não foi encontrado.\nMantenha data_util.py na mesma pasta do automacao.py.")
             return
 
         try:
@@ -1587,6 +1639,8 @@ class AppAutomacao:
                 self._executar_print(passo, contexto, prog)
             elif tipo == "Registrar Ignorado":
                 self._registrar_ignorado(passo, contexto, prog)
+            elif tipo == "Data Útil":
+                self._executar_data_util(passo, prog)
             else:
                 x, y = passo["x"], passo["y"]
                 self._mouse_move(x, y)
@@ -1728,6 +1782,67 @@ class AppAutomacao:
         except Exception as e:
             self._log(f"{prog} Registrar Ignorado ERRO: {e}")
 
+    def _executar_data_util(self, passo, prog):
+        """Passo "Data Útil": lê a data na tela (OCR) e, se for fim de
+        semana OU feriado (nacional/estadual/municipal conforme a UF e o
+        município do passo), digita o próximo dia útil e clica no botão."""
+        if not HAVE_DATA_UTIL or data_na_tela is None:
+            self._log(f"{prog} Data Útil ERRO: data_util.py não encontrado")
+            return
+        if not HAVE_MSS:
+            self._log(f"{prog} Data Útil ERRO: mss não instalado")
+            return
+        regiao = passo.get("regiao") or {}
+        larg = int(regiao.get("largura", 0) or 0)
+        alt = int(regiao.get("altura", 0) or 0)
+        if larg <= 0 or alt <= 0:
+            self._log(f"{prog} Data Útil ERRO: defina a região da data no editor "
+                      "(botão Selecionar Região)")
+            return
+        uf = (passo.get("uf") or "").strip().upper()
+        ibge = str(passo.get("ibge") or "").strip()
+        formato = passo.get("formato_data") or "%d/%m/%Y"
+        if self.play_parar.is_set():
+            return
+        self._log(f"{prog} Lendo data na região "
+                  f"({regiao.get('x', 0)},{regiao.get('y', 0)}) {larg}x{alt}...")
+        lido, texto = data_na_tela(regiao, tentativas=3)
+        if self.play_parar.is_set():
+            return
+        if lido is None:
+            # 3 tentativas falhadas: registra e segue (decisão do usuário)
+            self._log(f"{prog} Data Útil ERRO: não consegui ler a data na tela "
+                      f"(OCR: \"{str(texto).strip()}\") — passo ignorado")
+            return
+        self._log(f"{prog} Data lida: {lido.strftime('%d/%m/%Y')} "
+                  f"(OCR: \"{str(texto).strip()}\")")
+        if eh_dia_util(lido, uf, ibge):
+            self._log(f"{prog} {lido.strftime('%d/%m/%Y')} é dia útil — nenhuma ação")
+            return
+        motivo = "fim de semana" if lido.weekday() >= 5 else "feriado"
+        prox = proximo_dia_util(lido, uf, ibge)
+        valor = prox.strftime(formato)
+        self._log(f"{prog} {motivo} — próximo dia útil: {valor}")
+        if self.play_parar.is_set():
+            return
+        # digita o próximo dia útil no local configurado
+        x, y = passo["x"], passo["y"]
+        self._mouse_move(x, y)
+        time.sleep(0.05)
+        self._mouse_click()
+        time.sleep(0.15)
+        self._aplicar_pre_digitacao(passo)
+        self._colar_texto(valor)
+        self._log(f"{prog} Data \"{valor}\" digitada em ({x},{y})")
+        bx = int(passo.get("botao_x", 0) or 0)
+        by = int(passo.get("botao_y", 0) or 0)
+        if bx or by:
+            time.sleep(0.3)
+            self._mouse_move(bx, by)
+            time.sleep(0.05)
+            self._mouse_click()
+            self._log(f"{prog} Botão clicado em ({bx},{by})")
+
     def _executar_validacao(self, passo, contexto, prog, delay):
         if not HAVE_MSS:
             self._log(f"{prog} Validar Tela ERRO: mss não instalado")
@@ -1841,7 +1956,7 @@ class JanelaEditarPasso:
         ttk.Label(self.frame, text="Tipo do Passo:").grid(row=0, column=0, sticky=tk.W, pady=4)
         self.tipo_var = tk.StringVar(value=passo.get("tipo", "Clique"))
         combo_tipo = ttk.Combobox(self.frame, textvariable=self.tipo_var,
-                                  values=["Clique", "Planilha", "Texto", "Data", "Espera", "Pular Data", "Registrar Ignorado", "Print", "Validar Tela"],
+                                  values=["Clique", "Planilha", "Texto", "Data", "Data Útil", "Espera", "Pular Data", "Registrar Ignorado", "Print", "Validar Tela"],
                                   state="readonly", width=20)
         combo_tipo.grid(row=0, column=1, sticky=tk.W, pady=4)
         combo_tipo.bind("<<ComboboxSelected>>", self._on_tipo_change)
@@ -1990,6 +2105,66 @@ class JanelaEditarPasso:
         for c in range(4):
             self.frame_validacao.columnconfigure(c, weight=1)
 
+        # --- widgets do tipo Data Útil (OCR + feriados) ---
+        self.frame_datautil = ttk.LabelFrame(
+            self.frame, text="Data na tela (OCR) e feriados", padding=8)
+        # reusa reg_x_var/reg_y_var/larg_var/alt_var (mesma região do Validar Tela)
+        ttk.Label(self.frame_datautil, text="Região da data X:").grid(
+            row=0, column=0, sticky=tk.W, padx=(0, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.reg_x_var,
+                  width=10).grid(row=0, column=1, sticky=tk.W, pady=2)
+        ttk.Label(self.frame_datautil, text="Y:").grid(
+            row=0, column=2, sticky=tk.W, padx=(8, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.reg_y_var,
+                  width=10).grid(row=0, column=3, sticky=tk.W, pady=2)
+        ttk.Label(self.frame_datautil, text="Largura:").grid(
+            row=1, column=0, sticky=tk.W, padx=(0, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.larg_var,
+                  width=10).grid(row=1, column=1, sticky=tk.W, pady=2)
+        ttk.Label(self.frame_datautil, text="Altura:").grid(
+            row=1, column=2, sticky=tk.W, padx=(8, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.alt_var,
+                  width=10).grid(row=1, column=3, sticky=tk.W, pady=2)
+        ttk.Button(self.frame_datautil, text="Selecionar Região...",
+                   command=self._selecionar_regiao).grid(
+            row=2, column=0, columnspan=2, sticky=tk.W, pady=(4, 2))
+        ttk.Label(self.frame_datautil, text="Formato ao digitar:").grid(
+            row=2, column=2, sticky=tk.W, padx=(8, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.formato_data_var,
+                  width=12).grid(row=2, column=3, sticky=tk.W, pady=2)
+        self.uf_var = tk.StringVar(value=(passo.get("uf") or "").upper())
+        ttk.Label(self.frame_datautil, text="Estado (UF):").grid(
+            row=3, column=0, sticky=tk.W, padx=(0, 2), pady=2)
+        self.combo_uf = ttk.Combobox(self.frame_datautil, textvariable=self.uf_var,
+                                     values=list(UFS_BR), state="readonly", width=8)
+        self.combo_uf.grid(row=3, column=1, sticky=tk.W, pady=2)
+        self.combo_uf.bind("<<ComboboxSelected>>", self._atualizar_municipios)
+        self.municipio_var = tk.StringVar(value=passo.get("municipio") or "")
+        ttk.Label(self.frame_datautil, text="Município:").grid(
+            row=3, column=2, sticky=tk.W, padx=(8, 2), pady=2)
+        self.combo_municipio = ttk.Combobox(self.frame_datautil,
+                                            textvariable=self.municipio_var,
+                                            state="readonly", width=24)
+        self.combo_municipio.grid(row=3, column=3, sticky=tk.W, pady=2)
+        self.botao_x_var = tk.StringVar(value=str(passo.get("botao_x", 0)))
+        self.botao_y_var = tk.StringVar(value=str(passo.get("botao_y", 0)))
+        ttk.Label(self.frame_datautil, text="Botão X:").grid(
+            row=4, column=0, sticky=tk.W, padx=(0, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.botao_x_var,
+                  width=10).grid(row=4, column=1, sticky=tk.W, pady=2)
+        ttk.Label(self.frame_datautil, text="Botão Y:").grid(
+            row=4, column=2, sticky=tk.W, padx=(8, 2), pady=2)
+        ttk.Entry(self.frame_datautil, textvariable=self.botao_y_var,
+                  width=10).grid(row=4, column=3, sticky=tk.W, pady=2)
+        ttk.Label(self.frame_datautil,
+                  text="Lê a data na região; se for fim de semana ou feriado "
+                       "(conforme UF/município), digita o próximo dia útil em "
+                       "X/Y e clica no botão.",
+                  foreground="#888888").grid(
+            row=5, column=0, columnspan=4, sticky=tk.W, pady=(4, 0))
+        self.frame_datautil.grid_remove()
+        self._atualizar_municipios()
+
         self.lbl_hint_pular = ttk.Label(self.frame,
                                         text="Pula para o próximo dia/linha e interrompe a sequência atual.",
                                         foreground="#888888")
@@ -2116,7 +2291,7 @@ class JanelaEditarPasso:
 
     def _acao_menu_adicionar(self, alvo="sim"):
         menu = tk.Menu(self.janela, tearoff=0)
-        for t in ("Clique", "Espera", "Texto", "Data", "Pular Data", "Registrar Ignorado", "Print", "Validar Tela"):
+        for t in ("Clique", "Espera", "Texto", "Data", "Data Útil", "Pular Data", "Registrar Ignorado", "Print", "Validar Tela"):
             menu.add_command(label=t, command=lambda t=t: self._acao_adicionar(t, alvo))
         try:
             menu.tk_popup(self.janela.winfo_pointerx(), self.janela.winfo_pointery())
@@ -2144,6 +2319,11 @@ class JanelaEditarPasso:
             "acoes": [],
             "acoes_nao_encontrado": [],
             "arquivo_ignorados": "",
+            "uf": "",
+            "municipio": "",
+            "ibge": "",
+            "botao_x": 0,
+            "botao_y": 0,
         }
         dialogo = JanelaEditarPasso(self.janela, novo, self.colunas)
         self.janela.wait_window(dialogo.janela)
@@ -2213,7 +2393,10 @@ class JanelaEditarPasso:
         self.lbl_arquivo_ignorados.grid_remove()
         self.frame_arquivo_ignorados.grid_remove()
         self.frame_validacao.grid_remove()
+        self.frame_datautil.grid_remove()
         self.lbl_hint_pular.grid_remove()
+        self.lbl_pos_x.configure(text="Posição X:")
+        self.lbl_pos_y.configure(text="Posição Y:")
         self.lbl_pos_x.grid()
         self.lbl_pos_y.grid()
         self.entry_x.grid()
@@ -2227,6 +2410,14 @@ class JanelaEditarPasso:
             self.entry_y.grid_remove()
             self.frame_validacao.grid(row=1, column=0, columnspan=2, sticky=tk.EW, pady=4)
             self.janela.geometry("700x740")
+        elif tipo == "Data Útil":
+            # x/y viram o local onde o próximo dia útil é digitado
+            self.lbl_pos_x.configure(text="Digitar em X:")
+            self.lbl_pos_y.configure(text="Digitar em Y:")
+            self.frame_datautil.grid(row=3, column=0, columnspan=2, sticky=tk.EW, pady=4)
+            self.chk_selecionar.grid(row=4, column=0, columnspan=2, sticky=tk.W, pady=2)
+            self.chk_apagar.grid(row=5, column=1, sticky=tk.W, pady=2)
+            self.janela.geometry("700x660")
         elif tipo == "Pular Data":
             self.lbl_pos_x.grid_remove()
             self.lbl_pos_y.grid_remove()
@@ -2327,6 +2518,20 @@ class JanelaEditarPasso:
             except ValueError:
                 messagebox.showerror("Erro", "X e Y devem ser números inteiros.")
                 return
+            if tipo == "Data Útil":
+                # a região da data (OCR) é obrigatória junto com x/y
+                try:
+                    rx = int(self.reg_x_var.get())
+                    ry = int(self.reg_y_var.get())
+                    larg = int(self.larg_var.get())
+                    alt = int(self.alt_var.get())
+                except ValueError:
+                    messagebox.showerror("Erro", "Região da data inválida: X, Y, Largura e Altura devem ser números inteiros.")
+                    return
+                if larg <= 0 or alt <= 0:
+                    messagebox.showerror("Erro", "Largura e altura da região da data devem ser maiores que zero.")
+                    return
+                regiao = {"x": rx, "y": ry, "largura": larg, "altura": alt}
 
         try:
             tamanho_min = int(self.tamanho_var.get())
@@ -2334,8 +2539,33 @@ class JanelaEditarPasso:
             tamanho_min = 0
 
         formato_data = ""
-        if tipo == "Data":
+        if tipo in ("Data", "Data Útil"):
             formato_data = self.formato_data_var.get().strip() or "%d/%m/%Y"
+
+        uf = ""
+        municipio = ""
+        ibge = ""
+        botao_x = 0
+        botao_y = 0
+        if tipo == "Data Útil":
+            uf = (self.uf_var.get() or "").strip().upper()
+            if uf not in UFS_BR:
+                messagebox.showerror("Erro", "Informe o estado (UF) — os feriados nacionais, estaduais e municipais dependem dele.")
+                return
+            mun = (self.municipio_var.get() or "").strip()
+            if mun and mun != "(nenhum)":
+                municipio = mun
+                ibge = self._ibge_do_municipio(uf, mun)
+            try:
+                botao_x = int(self.botao_x_var.get())
+                botao_y = int(self.botao_y_var.get())
+            except ValueError:
+                messagebox.showerror("Erro", "Posição do botão inválida: X e Y devem ser números inteiros.")
+                return
+            if botao_x == 0 and botao_y == 0:
+                messagebox.showerror("Erro", "Informe a posição do botão a ser clicado (X e Y).")
+                return
+
         arquivo_ignorados = ""
         if tipo == "Registrar Ignorado":
             arquivo_ignorados = self.arquivo_ignorados_var.get().strip()
@@ -2364,8 +2594,8 @@ class JanelaEditarPasso:
             "espera": espera,
             "rotulo": self.rotulo_var.get(),
             "tamanho_min": tamanho_min if tipo == "Planilha" else 0,
-            "selecionar_tudo": self.selecionar_var.get() if tipo in ("Planilha", "Texto", "Data") else False,
-            "apagar": self.apagar_var.get() if tipo in ("Planilha", "Texto", "Data") else False,
+            "selecionar_tudo": self.selecionar_var.get() if tipo in ("Planilha", "Texto", "Data", "Data Útil") else False,
+            "apagar": self.apagar_var.get() if tipo in ("Planilha", "Texto", "Data", "Data Útil") else False,
             "monitor": monitor_idx,
             "pasta_print": pasta_print,
             "coluna_nome": coluna_nome,
@@ -2378,8 +2608,41 @@ class JanelaEditarPasso:
             "acoes": list(self.acoes) if tipo == "Validar Tela" else [],
             "acoes_nao_encontrado": list(self.acoes_nao) if tipo == "Validar Tela" else [],
             "arquivo_ignorados": arquivo_ignorados,
+            "uf": uf,
+            "municipio": municipio,
+            "ibge": ibge,
+            "botao_x": botao_x,
+            "botao_y": botao_y,
         }
         self.janela.destroy()
+
+    @staticmethod
+    def _ibge_do_municipio(uf, nome):
+        """Código IBGE da cidade na base do feriados-municipais-brasil."""
+        alvo = (nome or "").strip().lower()
+        try:
+            for m in municipios_disponiveis():
+                if ((m.get("uf") or "").upper() == uf
+                        and str(m.get("municipio") or "").strip().lower() == alvo):
+                    return str(m.get("ibge") or "")
+        except Exception:
+            pass
+        return ""
+
+    def _atualizar_municipios(self, event=None):
+        """Repreenche o combo de municípios conforme a UF escolhida."""
+        uf = (self.uf_var.get() or "").strip().upper()
+        cidades = ["(nenhum)"]
+        try:
+            for m in municipios_disponiveis():
+                if (m.get("uf") or "").upper() == uf:
+                    cidades.append(str(m.get("municipio") or ""))
+        except Exception:
+            pass
+        atual = self.municipio_var.get()
+        self.combo_municipio["values"] = cidades
+        if atual not in cidades:
+            self.municipio_var.set("(nenhum)")
 
     def _cancelar(self):
         self.resultado = None

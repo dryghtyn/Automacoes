@@ -45,6 +45,10 @@ PALETA = {
 
 def carregar_tema():
     try:
+        if not ARQUIVO_TEMA.exists():
+            with open(ARQUIVO_TEMA, "w", encoding="utf-8") as f:
+                json.dump({"tema": "light"}, f, indent=2)
+            return "light"
         with open(ARQUIVO_TEMA, "r", encoding="utf-8") as f:
             dados = json.load(f)
         return dados.get("tema", "light")

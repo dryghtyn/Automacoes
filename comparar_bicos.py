@@ -84,6 +84,10 @@ COLUNAS_DIVERGENCIAS = (
     ("fin_b", "Enc. Final B", 105, tk.E),
     ("qtd_a", "Qtde A", 90, tk.E),
     ("qtd_b", "Qtde B", 90, tk.E),
+    ("pu_a", "PU A", 90, tk.E),
+    ("pu_b", "PU B", 90, tk.E),
+    ("data_a", "Data A", 100, tk.CENTER),
+    ("data_b", "Data B", 100, tk.CENTER),
     ("campos", "Campos Divergentes", 210, tk.W),
     ("linha_a", "Linha A", 65, tk.CENTER),
     ("linha_b", "Linha B", 65, tk.CENTER),
@@ -98,6 +102,10 @@ COLUNAS_IGUAIS = (
     ("fin_b", "Enc. Final B", 105, tk.E),
     ("qtd_a", "Qtde A", 90, tk.E),
     ("qtd_b", "Qtde B", 90, tk.E),
+    ("pu_a", "PU A", 90, tk.E),
+    ("pu_b", "PU B", 90, tk.E),
+    ("data_a", "Data A", 100, tk.CENTER),
+    ("data_b", "Data B", 100, tk.CENTER),
     ("linha_a", "Linha A", 65, tk.CENTER),
     ("linha_b", "Linha B", 65, tk.CENTER),
 )
@@ -108,6 +116,8 @@ COLUNAS_UNICOS = (
     ("inicial", "Enc. Inicial", 115, tk.E),
     ("final", "Enc. Final", 115, tk.E),
     ("quantidade", "Quantidade", 105, tk.E),
+    ("preco_unitario", "Valor Unitário", 105, tk.E),
+    ("data", "Data", 105, tk.CENTER),
     ("linha", "Linha", 65, tk.CENTER),
 )
 
@@ -273,6 +283,26 @@ def _fmt_numero(valor):
     return texto.replace(".", ",")
 
 
+def _fmt_data(valor):
+    if valor is None:
+        return ""
+    if isinstance(valor, (datetime.datetime, datetime.date)):
+        try:
+            return valor.strftime("%d/%m/%Y")
+        except Exception:
+            return _texto(valor)
+    texto = _texto(valor)
+    if not texto:
+        return ""
+    d = _parse_data_planilha(valor)
+    if d is not None:
+        try:
+            return d.strftime("%d/%m/%Y")
+        except Exception:
+            pass
+    return texto
+
+
 def _truncar_numero(valor, casas):
     fator = 10 ** casas
     return math.trunc(valor * fator) / fator
@@ -404,7 +434,7 @@ class CompararBicos:
         self._ultima_pergunta_ia = ""
         self._ultima_fonte_ia = ""
         self._ultimos_dados_ia = None
-
+        self.mapa_codpro = {}
         self._construir_ui()
         tema.aplicar_tema(self.root, TEMA)
 
@@ -488,7 +518,7 @@ class CompararBicos:
         self.notebook_planilhas.pack(fill=tk.BOTH, expand=True)
         for lado in ("A", "B", "C"):
             self._montar_lado_planilha(self.notebook_planilhas, lado)
-
+        self._montar_aba_codpro(self.notebook_planilhas)
         self.frame_ia_container = ttk.Frame(container_planilhas)
         self.frame_ia_container.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(4, 0))
 
@@ -620,6 +650,43 @@ class CompararBicos:
             combo.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(4, 0))
             estado["vars"][campo] = var
             estado["combos"][campo] = combo
+
+    def _montar_aba_codpro(self, parent):
+        aba = ttk.Frame(parent)
+        parent.add(aba, text="Cód. Produto")
+        frame = ttk.Frame(aba, padding=6)
+        frame.pack(fill=tk.BOTH, expand=True)
+
+        linha_btn = ttk.Frame(frame)
+        linha_btn.pack(fill=tk.X, pady=(0, 4))
+        ttk.Button(linha_btn, text="Carregar planilha de códigos",
+                   command=self._carregar_codpro_planilha).pack(side=tk.LEFT)
+        ttk.Button(linha_btn, text="Adicionar/Editar",
+                   command=self._editar_codpro).pack(side=tk.LEFT, padx=4)
+        ttk.Button(linha_btn, text="Remover",
+                   command=self._remover_codpro).pack(side=tk.LEFT, padx=4)
+        ttk.Button(linha_btn, text="Atualizar bicos",
+                   command=self._atualizar_bicos_codpro).pack(side=tk.LEFT, padx=4)
+
+        ttk.Label(frame, text="Mapeamento bico -> código de produto (usado em codpro/codprooriginal).",
+                  foreground=_cor_mutado(), font=("Segoe UI", 9)).pack(anchor="w", pady=(0, 4))
+
+        tree_frame = ttk.Frame(frame)
+        tree_frame.pack(fill=tk.BOTH, expand=True)
+        self.tree_codpro = ttk.Treeview(tree_frame, columns=("bico", "codpro"),
+                                        show="headings", height=12)
+        self.tree_codpro.heading("bico", text="Bico")
+        self.tree_codpro.heading("codpro", text="Código Produto")
+        self.tree_codpro.column("bico", width=100, anchor=tk.CENTER)
+        self.tree_codpro.column("codpro", width=160, anchor=tk.CENTER)
+        scroll = ttk.Scrollbar(tree_frame, orient=tk.VERTICAL, command=self.tree_codpro.yview)
+        self.tree_codpro.configure(yscrollcommand=scroll.set)
+        self.tree_codpro.grid(row=0, column=0, sticky="nsew")
+        scroll.grid(row=0, column=1, sticky="ns")
+        tree_frame.rowconfigure(0, weight=1)
+        tree_frame.columnconfigure(0, weight=1)
+        self.tree_codpro.bind("<Double-1>", self._editar_codpro_inline)
+        self._atualizar_tree_codpro()
 
     def _aba(self, titulo):
         aba = ttk.Frame(self.notebook)
@@ -811,39 +878,47 @@ class CompararBicos:
             itens = resultado.get("divergencias", [])
             cabecalho = ["Bico", "Origem", "Enc.Inicial A", "Enc.Inicial B",
                          "Enc.Final A", "Enc.Final B", "Qtde A", "Qtde B",
+                         "PU A", "PU B", "Data A", "Data B",
                          "Campos Divergentes", "Linha A", "Linha B"]
             linhas = [",".join(cabecalho)]
             for it in itens:
                 linhas.append(",".join(str(it.get(c, "")) for c in (
                     "bico", "origem", "inicial_a", "inicial_b", "final_a",
-                    "final_b", "qtd_a", "qtd_b", "campos", "linha_a", "linha_b")))
+                    "final_b", "qtd_a", "qtd_b", "pu_a", "pu_b", "data_a", "data_b",
+                    "campos", "linha_a", "linha_b")))
             return "\n".join(linhas)
         if fonte == "Aba Iguais":
             itens = resultado.get("iguais", [])
             cabecalho = ["Bico", "Origem", "Enc.Inicial A", "Enc.Inicial B",
                          "Enc.Final A", "Enc.Final B", "Qtde A", "Qtde B",
+                         "PU A", "PU B", "Data A", "Data B",
                          "Linha A", "Linha B"]
             linhas = [",".join(cabecalho)]
             for it in itens:
                 linhas.append(",".join(str(it.get(c, "")) for c in (
                     "bico", "origem", "inicial_a", "inicial_b", "final_a",
-                    "final_b", "qtd_a", "qtd_b", "linha_a", "linha_b")))
+                    "final_b", "qtd_a", "qtd_b", "pu_a", "pu_b", "data_a", "data_b",
+                    "linha_a", "linha_b")))
             return "\n".join(linhas)
         if fonte == "Somente Planilha A":
             itens = resultado.get("so_esq", [])
-            cabecalho = ["Bico", "Origem", "Enc.Inicial", "Enc.Final", "Quantidade", "Linha"]
+            cabecalho = ["Bico", "Origem", "Enc.Inicial", "Enc.Final", "Quantidade",
+                         "Valor Unitário", "Data", "Linha"]
             linhas = [",".join(cabecalho)]
             for it in itens:
                 linhas.append(",".join(str(it.get(c, "")) for c in (
-                    "bico", "origem", "inicial", "final", "quantidade", "linha")))
+                    "bico", "origem", "inicial", "final", "quantidade",
+                    "preco_unitario", "data", "linha")))
             return "\n".join(linhas)
         if fonte == "Somente Planilha B":
             itens = resultado.get("so_dir", [])
-            cabecalho = ["Bico", "Origem", "Enc.Inicial", "Enc.Final", "Quantidade", "Linha"]
+            cabecalho = ["Bico", "Origem", "Enc.Inicial", "Enc.Final", "Quantidade",
+                         "Valor Unitário", "Data", "Linha"]
             linhas = [",".join(cabecalho)]
             for it in itens:
                 linhas.append(",".join(str(it.get(c, "")) for c in (
-                    "bico", "origem", "inicial", "final", "quantidade", "linha")))
+                    "bico", "origem", "inicial", "final", "quantidade",
+                    "preco_unitario", "data", "linha")))
             return "\n".join(linhas)
         if fonte == "Todos os resultados":
             partes = []
@@ -1077,6 +1152,10 @@ class CompararBicos:
             tree.heading("fin_b", text=f"Enc. Final {enc_dir}")
             tree.heading("qtd_a", text=f"Qtde {enc_esq}")
             tree.heading("qtd_b", text=f"Qtde {enc_dir}")
+            tree.heading("pu_a", text=f"PU {enc_esq}")
+            tree.heading("pu_b", text=f"PU {enc_dir}")
+            tree.heading("data_a", text=f"Data {enc_esq}")
+            tree.heading("data_b", text=f"Data {enc_dir}")
             tree.heading("linha_a", text=f"Linha {linha_esq}")
             tree.heading("linha_b", text=f"Linha {linha_dir}")
 
@@ -1180,6 +1259,206 @@ class CompararBicos:
             return "combinar A + B e comparar com C"
         return "comparar A com B"
 
+    def _atualizar_tree_codpro(self):
+        if not hasattr(self, "tree_codpro"):
+            return
+        self.tree_codpro.delete(*self.tree_codpro.get_children())
+        for bico in sorted(self.mapa_codpro.keys(), key=_ordem_bico):
+            self.tree_codpro.insert("", "end", values=(bico, self.mapa_codpro.get(bico, "")))
+
+    def _atualizar_bicos_codpro(self):
+        bicos = set(self.mapa_codpro.keys())
+        for lado in ("A", "B", "C"):
+            estado = self.planilhas.get(lado, {})
+            df = estado.get("df") if isinstance(estado, dict) else None
+            if df is None:
+                continue
+            sel_bico = ""
+            try:
+                sel_bico = estado.get("vars", {}).get("bico", tk.StringVar()).get()
+            except Exception:
+                sel_bico = ""
+            col = None
+            if sel_bico:
+                col = self._resolver_coluna(df, sel_bico)
+            if col is None:
+                for c in df.columns:
+                    if "bico" in _normalizar_texto(str(c)):
+                        col = c
+                        break
+            if col is None:
+                continue
+            for valor in df[col].tolist():
+                bico = _normalizar_bico(valor)
+                if bico and bico not in self.mapa_codpro:
+                    self.mapa_codpro[bico] = ""
+        self._atualizar_tree_codpro()
+
+    def _carregar_codpro_planilha(self):
+        caminho = filedialog.askopenfilename(
+            title="Selecionar Planilha de Códigos de Produto",
+            filetypes=[("Excel", "*.xlsx *.xls *.xlsm"),
+                       ("CSV", "*.csv"),
+                       ("Todos", "*.*")])
+        if not caminho:
+            return
+        try:
+            df = self._ler_planilha(caminho)
+        except Exception as e:
+            messagebox.showerror("Erro", f"Não foi possível ler a planilha.\n{e}")
+            self._log(f"Erro ao carregar códigos de produto: {e}")
+            return
+        col_bico = None
+        col_codpro = None
+        for c in df.columns:
+            texto = _normalizar_texto(str(c))
+            if col_bico is None and ("bico" in texto or "nozzle" in texto or "referencia" in texto):
+                col_bico = c
+            if col_codpro is None and ("codpro" in texto or "cod pro" in texto or "codprod" in texto):
+                col_codpro = c
+        if col_bico is None:
+            messagebox.showwarning(
+                "Aviso",
+                "Coluna de Bico/Referência não encontrada na planilha.\n\n"
+                "Formato esperado: uma coluna chamada 'Bico' ou 'Referência' "
+                "(número do bico) e outra chamada 'CodPro' ou 'codpro' "
+                "(código do produto).")
+            return
+        if col_codpro is None:
+            # tenta segunda coluna
+            cols = [c for c in df.columns if c != col_bico]
+            if cols:
+                col_codpro = cols[0]
+            else:
+                messagebox.showwarning(
+                    "Aviso",
+                    "Coluna de Código de Produto (CodPro/codpro) não encontrada.\n\n"
+                    "Formato esperado: uma coluna chamada 'Bico' ou 'Referência' "
+                    "e outra chamada 'CodPro' ou 'codpro'.")
+                return
+        adicionados = 0
+        for _, row in df.iterrows():
+            bico = _normalizar_bico(row.get(col_bico, ""))
+            if not bico:
+                continue
+            cod = _texto(row.get(col_codpro, ""))
+            self.mapa_codpro[bico] = cod
+            adicionados += 1
+        self._atualizar_tree_codpro()
+        self._log(f"Códigos de produto carregados: {adicionados} registro(s).")
+
+    def _editar_codpro(self):
+        janela = tk.Toplevel(self.root)
+        janela.title("Adicionar/Editar Código de Produto")
+        janela.geometry("340x230")
+        janela.transient(self.root)
+        janela.grab_set()
+        frame = ttk.Frame(janela, padding=12)
+        frame.pack(fill=tk.BOTH, expand=True)
+        ttk.Label(frame, text="Bico:").pack(anchor="w")
+        var_bico = tk.StringVar()
+        bicos_conhecidos = sorted(set(self.mapa_codpro.keys()) | self._bicos_das_planilhas(), key=_ordem_bico)
+        combo_bico = ttk.Combobox(frame, textvariable=var_bico, values=bicos_conhecidos)
+        combo_bico.pack(fill=tk.X, pady=(0, 6))
+        ttk.Label(frame, text="Código Produto:").pack(anchor="w")
+        var_cod = tk.StringVar()
+        ttk.Entry(frame, textvariable=var_cod).pack(fill=tk.X, pady=(0, 6))
+
+        sel = self.tree_codpro.selection()
+        if sel:
+            vals = self.tree_codpro.item(sel[0], "values")
+            var_bico.set(vals[0])
+            var_cod.set(vals[1])
+
+        def salvar():
+            bico = _normalizar_bico(var_bico.get())
+            if not bico:
+                messagebox.showwarning("Aviso", "Informe o bico.")
+                return
+            self.mapa_codpro[bico] = _texto(var_cod.get())
+            self._atualizar_tree_codpro()
+            janela.destroy()
+
+        def cancelar():
+            janela.destroy()
+
+        frame_btn = ttk.Frame(frame)
+        frame_btn.pack(pady=8, fill=tk.X)
+        ttk.Button(frame_btn, text="Salvar", command=salvar).pack(side=tk.LEFT, padx=4)
+        ttk.Button(frame_btn, text="Cancelar", command=cancelar).pack(side=tk.LEFT, padx=4)
+        janela.wait_window(janela)
+
+    def _bicos_das_planilhas(self):
+        bicos = set()
+        for lado in ("A", "B", "C"):
+            estado = self.planilhas.get(lado, {})
+            df = estado.get("df") if isinstance(estado, dict) else None
+            if df is None:
+                continue
+            sel_bico = ""
+            try:
+                sel_bico = estado.get("vars", {}).get("bico", tk.StringVar()).get()
+            except Exception:
+                sel_bico = ""
+            col = None
+            if sel_bico:
+                col = self._resolver_coluna(df, sel_bico)
+            if col is None:
+                for c in df.columns:
+                    if "bico" in _normalizar_texto(str(c)):
+                        col = c
+                        break
+            if col is None:
+                continue
+            for valor in df[col].tolist():
+                bico = _normalizar_bico(valor)
+                if bico:
+                    bicos.add(bico)
+        return bicos
+
+    def _editar_codpro_inline(self, event):
+        item = self.tree_codpro.identify_row(event.y)
+        coluna = self.tree_codpro.identify_column(event.x)
+        if not item or coluna != "#2":
+            return
+        vals = self.tree_codpro.item(item, "values")
+        bico = _normalizar_bico(vals[0])
+        if not bico:
+            return
+        # popup entry
+        bbox = self.tree_codpro.bbox(item, coluna)
+        if not bbox:
+            return
+        x, y, w, h = bbox
+        entry = tk.Entry(self.tree_codpro, font=("Segoe UI", 9))
+        entry.place(x=x, y=y, width=w, height=h)
+        entry.insert(0, vals[1] if len(vals) > 1 else "")
+        entry.focus_set()
+        entry.select_range(0, tk.END)
+
+        def salvar_inline(event=None):
+            self.mapa_codpro[bico] = _texto(entry.get())
+            self._atualizar_tree_codpro()
+            entry.destroy()
+
+        def cancelar_inline(event=None):
+            entry.destroy()
+
+        entry.bind("<Return>", salvar_inline)
+        entry.bind("<Escape>", cancelar_inline)
+        entry.bind("<FocusOut>", salvar_inline)
+
+    def _remover_codpro(self):
+        sel = self.tree_codpro.selection()
+        if not sel:
+            return
+        for item in sel:
+            vals = self.tree_codpro.item(item, "values")
+            bico = _normalizar_bico(vals[0])
+            if bico in self.mapa_codpro:
+                del self.mapa_codpro[bico]
+        self._atualizar_tree_codpro()
+
     def _ler_planilha(self, caminho):
         if caminho.lower().endswith(".csv"):
             ultimo_erro = None
@@ -1234,6 +1513,7 @@ class CompararBicos:
         if achadas:
             self._log(f"Colunas detectadas na Planilha {lado}: " + ", ".join(achadas))
 
+        self._atualizar_bicos_codpro()
         self._atualizar_status_prontidao()
 
     def _limpar_resultado(self):
@@ -1276,6 +1556,7 @@ class CompararBicos:
         col_final = self._resolver_coluna(df, selecao.get("final"))
         col_quantidade = self._resolver_coluna(df, selecao.get("quantidade"))
         col_data = self._resolver_coluna(df, selecao.get("data"))
+        col_preco_unitario = self._resolver_coluna(df, selecao.get("preco_unitario"))
  
         registros = []
         ignoradas = []
@@ -1291,12 +1572,10 @@ class CompararBicos:
                 continue
 
             data_valor = None
-            if filtro_data is not None:
-                if col_data is None:
-                    pass
-                else:
-                    bruto = self._valor_linha(row, col_data)
-                    data_valor = _parse_data_planilha(bruto)
+            if col_data is not None:
+                bruto = self._valor_linha(row, col_data)
+                data_valor = _parse_data_planilha(bruto)
+                if filtro_data is not None:
                     modo_f, inicio, fim = filtro_data
                     if data_valor is None:
                         if len(exemplos_data_invalida) < 5:
@@ -1313,6 +1592,7 @@ class CompararBicos:
                 "inicial": _parse_numero(self._valor_linha(row, col_inicial)),
                 "final": _parse_numero(self._valor_linha(row, col_final)),
                 "quantidade": _parse_numero(self._valor_linha(row, col_quantidade)),
+                "preco_unitario": _parse_numero(self._valor_linha(row, col_preco_unitario)),
                 "linha": linha,
                 "origem": lado,
                 "data": data_valor,
@@ -1372,6 +1652,10 @@ class CompararBicos:
             "final_b": b["final"],
             "qtd_a": a["quantidade"],
             "qtd_b": b["quantidade"],
+            "pu_a": a.get("preco_unitario"),
+            "pu_b": b.get("preco_unitario"),
+            "data_a": a.get("data"),
+            "data_b": b.get("data"),
             "dif_final": dif_final,
             "dif_quantidade": dif_quantidade,
             "campos": "; ".join(campos),
@@ -1388,6 +1672,8 @@ class CompararBicos:
             "inicial": registro["inicial"],
             "final": registro["final"],
             "quantidade": registro["quantidade"],
+            "preco_unitario": registro.get("preco_unitario"),
+            "data": registro.get("data"),
             "linha": registro["linha"],
         }
 
@@ -1871,6 +2157,10 @@ class CompararBicos:
                     _fmt_numero(item["final_b"]),
                     _fmt_numero(item["qtd_a"]),
                     _fmt_numero(item["qtd_b"]),
+                    _fmt_numero(item.get("pu_a")),
+                    _fmt_numero(item.get("pu_b")),
+                    _fmt_data(item.get("data_a")),
+                    _fmt_data(item.get("data_b")),
                     item["campos"],
                     item["linha_a"],
                     item["linha_b"],
@@ -1885,6 +2175,10 @@ class CompararBicos:
                     _fmt_numero(item["final_b"]),
                     _fmt_numero(item["qtd_a"]),
                     _fmt_numero(item["qtd_b"]),
+                    _fmt_numero(item.get("pu_a")),
+                    _fmt_numero(item.get("pu_b")),
+                    _fmt_data(item.get("data_a")),
+                    _fmt_data(item.get("data_b")),
                     item["linha_a"],
                     item["linha_b"],
                 )
@@ -1895,6 +2189,8 @@ class CompararBicos:
                     _fmt_numero(item["inicial"]),
                     _fmt_numero(item["final"]),
                     _fmt_numero(item["quantidade"]),
+                    _fmt_numero(item.get("preco_unitario")),
+                    _fmt_data(item.get("data")),
                     item["linha"],
                 )
             tree.insert("", "end", values=valores)
@@ -1941,6 +2237,10 @@ class CompararBicos:
             (f"Encerrante Final {rotulo_dir}", "final_b"),
             (f"Quantidade {rotulo_esq}", "qtd_a"),
             (f"Quantidade {rotulo_dir}", "qtd_b"),
+            (f"Valor Unitário {rotulo_esq}", "pu_a"),
+            (f"Valor Unitário {rotulo_dir}", "pu_b"),
+            (f"Data {rotulo_esq}", "data_a"),
+            (f"Data {rotulo_dir}", "data_b"),
         ]
         if com_campos:
             colunas.append(("Campos Divergentes", "campos"))
@@ -1951,10 +2251,13 @@ class CompararBicos:
             (f"Linha {rotulo_linha_esq}", "linha_a"),
             (f"Linha {rotulo_linha_dir}", "linha_b"),
         ])
-        dados = [
-            {rotulo: item.get(chave) for rotulo, chave in colunas}
-            for item in itens
-        ]
+        dados = []
+        for item in itens:
+            row = {rotulo: item.get(chave) for rotulo, chave in colunas}
+            for rotulo, chave in colunas:
+                if chave.startswith("data"):
+                    row[rotulo] = _fmt_data(item.get(chave))
+            dados.append(row)
         return pd.DataFrame(dados, columns=[rotulo for rotulo, _ in colunas])
 
     def _df_unicos(self, itens):
@@ -1964,12 +2267,15 @@ class CompararBicos:
             ("Encerrante Inicial", "inicial"),
             ("Encerrante Final", "final"),
             ("Quantidade Abastecida", "quantidade"),
+            ("Valor Unitário", "preco_unitario"),
+            ("Data", "data"),
             ("Linha", "linha"),
         ]
-        dados = [
-            {rotulo: item.get(chave) for rotulo, chave in colunas}
-            for item in itens
-        ]
+        dados = []
+        for item in itens:
+            row = {rotulo: item.get(chave) for rotulo, chave in colunas}
+            row["Data"] = _fmt_data(item.get("data"))
+            dados.append(row)
         return pd.DataFrame(dados, columns=[rotulo for rotulo, _ in colunas])
 
     def _exportar(self):
@@ -2103,10 +2409,10 @@ class CompararBicos:
         resultado = self._resultado
         modo = resultado.get("modo", "ab")
         # Diálogo para escolher de qual resultado gerar os INSERTs
-        escolha = {"valor": "todos"}
+        escolha = {"valor": "todos", "update": False}
         janela_escolha = tk.Toplevel(self.root)
         janela_escolha.title("Gerar INSERTs - Escolher Resultado")
-        janela_escolha.geometry("360x260")
+        janela_escolha.geometry("380x300")
         janela_escolha.transient(self.root)
         janela_escolha.grab_set()
         frame_e = ttk.Frame(janela_escolha, padding=12)
@@ -2124,8 +2430,13 @@ class CompararBicos:
         for valor, rotulo in opcoes:
             ttk.Radiobutton(frame_e, text=rotulo, variable=var, value=valor).pack(anchor="w")
 
+        var_update = tk.BooleanVar(value=False)
+        ttk.Checkbutton(frame_e, text="Gerar UPDATE de idfrentista (funcionários)",
+                        variable=var_update).pack(anchor="w", pady=(8, 0))
+
         def confirmar():
             escolha["valor"] = var.get()
+            escolha["update"] = bool(var_update.get())
             janela_escolha.destroy()
 
         def cancelar():
@@ -2141,10 +2452,10 @@ class CompararBicos:
         if escolha["valor"] is None:
             return
 
-        self._gerar_inserts_postgres_filtrado(escolha["valor"])
+        self._gerar_inserts_postgres_filtrado(escolha["valor"], escolha.get("update", False))
         return
 
-    def _gerar_inserts_postgres_filtrado(self, escolha):
+    def _gerar_inserts_postgres_filtrado(self, escolha, gerar_update=False):
         if not getattr(self, "_resultado", None):
             try:
                 messagebox.showwarning("Aviso", "Nenhum resultado para gerar INSERTs.")
@@ -2289,6 +2600,13 @@ class CompararBicos:
                     bico3 = bico_raw.strip().zfill(3) if bico_raw.strip().isdigit() else bico_raw.strip()
                 bico3 = bico3 if len(bico3) >= 3 else bico3.zfill(3)
 
+                bico_norm = _normalizar_bico(bico_raw)
+                codpro_valor = self.mapa_codpro.get(bico_norm, "") if hasattr(self, "mapa_codpro") else ""
+                if not codpro_valor:
+                    codpro_valor = "00001"
+                codpro_sql = "'" + str(codpro_valor).replace("'", "''") + "'"
+                idfrentista_sql = "'99999'" if gerar_update else "NULL"
+
                 def _val(col):
                     if col is None or row is None:
                         return None
@@ -2384,21 +2702,30 @@ class CompararBicos:
                     f"VALUES ('{bico3}', {data_sql}, {hora_sql}, {litros_sql}, "
                     f"{total_sql}, NULL, NULL, NULL, {ef_sql}, NULL, "
                     f"'(@{str(total_sql).replace('.', '')}{str(litros_sql).replace('.', '')})', "
-                    f"{pu_sql}, '00:00:00', NULL, '001', '00001', NULL, NULL, 0, "
+                    f"{pu_sql}, '00:00:00', NULL, '001', {codpro_sql}, {idfrentista_sql}, NULL, 0, "
                     "NULL, NULL, NULL, NULL, NULL, "
                     f"{ei_sql}, {data_sql}, NULL, {qtd_sql}, '001', NULL, NULL, "
-                    "'1º TURNO', 'S', '00001', " + pu_sql + ", " + pu_sql + ", 0.000, 'A', "
+                    "'1º TURNO', 'S', " + codpro_sql + ", " + pu_sql + ", " + pu_sql + ", 0.000, 'A', "
                     f"{ef_sql}, {pu_sql}, '0000', '3A', uuid_generate_v4(), "
                     f"now(), NULL, 1, {frentista_sql}, NULL, NULL, NULL, NULL, NULL, "
                     "false, NULL, NULL, NULL, 0, NULL, false, NULL, false, 0, 0, NULL, NULL);")
         linhas.append("")
         linhas.append(f"-- Total de registros: {sum(len(v) for v in registros_por_origem.values())}")
+        if gerar_update:
+            linhas.append("")
+            linhas.append("-- UPDATE idfrentista a partir da tabela funcionarios (apenas registros inseridos)")
+            linhas.append("UPDATE public.abastecimentos a")
+            linhas.append("SET idfrentista = f.matr")
+            linhas.append("FROM public.funcionarios f")
+            linhas.append("WHERE a.abt_ds_cartao_1 = f.cartaoidentifid")
+            linhas.append("  AND a.idfrentista = '99999';")
 
         texto = "\n".join(linhas)
 
         janela = tk.Toplevel(self.root)
         janela.title("INSERTs PostgreSQL - Abastecimentos")
-        janela.geometry("900x600")
+        janela.geometry("900x750")
+        janela.minsize(900, 600)
         frame = ttk.Frame(janela, padding=8)
         frame.pack(fill=tk.BOTH, expand=True)
         txt = scrolledtext.ScrolledText(frame, font=("Consolas", 9))

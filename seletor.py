@@ -53,6 +53,9 @@ import tema
 DIR_AUTOMACOES = Path(__file__).parent / "automacoes"
 SCRIPT_AUTOMACAO = Path(__file__).parent / "automacao.py"
 PYTHON = sys.executable
+PYTHONW = str(Path(sys.executable).with_name("pythonw.exe"))
+if not Path(PYTHONW).exists():
+    PYTHONW = PYTHON
 
 
 def _carregar_automacoes():
@@ -191,8 +194,13 @@ class SeletorAutomacoes:
             tema_novo = "dark" if self.cb_tema.get() == "Escuro" else "light"
             script_path = (Path(__file__).parent / sel["script"]).resolve()
             cmd = [PYTHON, str(script_path)] + list(sel["args"]) + ["--tema", tema_novo]
-            subprocess.Popen(cmd, cwd=str(Path(__file__).parent),
-                             creationflags=subprocess.CREATE_NO_WINDOW)
+            log_file = Path(__file__).parent / (sel["script"] + ".log")
+            try:
+                lf = open(log_file, "w", encoding="utf-8")
+                subprocess.Popen(cmd, cwd=str(Path(__file__).parent),
+                                 stdout=lf, stderr=lf)
+            except Exception as e:
+                messagebox.showerror("Erro", f"Não foi possível abrir a automação.\n{e}")
         except Exception as e:
             messagebox.showerror("Erro", f"Não foi possível abrir a automação.\n{e}")
 
